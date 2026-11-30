@@ -26,9 +26,9 @@ Without Docker: `npm install && npm run dev`.
 
 1. Open **/visit** (or tap **Try the live demo** on the home page), then tap **Pregnant woman**.
 2. Under *Demo samples*, tap **Bhojpuri accent · HIGH-RISK**.
-3. Tap **समझें और जाँचें**. The structured record appears.
-4. See the red banner: severe headache + blurred vision → **refer to PHC**.
-5. Tap **🔊 सुनें** to hear the Hindi read-back. Tap **पुष्टि करें और सेव करें**.
+3. Tap **Check what was heard →**. The structured record appears.
+4. See the red banner: severe headache + blurred vision → **Refer to PHC today**.
+5. Tap **🔊 Listen** to hear the Hindi read-back. Tap **✓ Confirm and save**.
 6. Open **PHC Dashboard** (footer link) to see the visit flagged.
 
 Also try **Adolescent girl (10–19)** → *HIGH-RISK · severe anaemia* for the adolescent-girl flow.
