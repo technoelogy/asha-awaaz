@@ -292,6 +292,7 @@ export const CONTINUITY_CASES: {
   { id: "week-within-slack", why: "says 31 (1 off) → no question", name: "Phoolmati", week: 31, age: 26, flags: [] },
   { id: "name-case-space", why: "'phoolmati ' matches 'Phoolmati'", name: " phoolmati ", week: 22, age: 26, flags: ["gestational_week"] },
   { id: "age-went-down", why: "26 last time, says 24 → ask", name: "Phoolmati", week: 30, age: 24, flags: ["age"] },
+  { id: "name-hindi-script", why: "Chrome wrote 'फूलमती'; last visit was 'Phoolmati' → same woman, ask", name: "फूलमती", week: 22, age: 26, flags: ["gestational_week"] },
   { id: "first-visit", why: "No earlier visit → nothing to compare", name: "Sunita", week: 22, age: 24, flags: [] },
 ];
 export { PAST as CONTINUITY_PAST };

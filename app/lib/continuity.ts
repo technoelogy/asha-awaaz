@@ -30,8 +30,9 @@ export interface ContinuityFlag {
   daysAgo: number;
 }
 
+import { nameKey } from "./nameKey";
 const DAY = 86_400_000;
-const key = (s: string | null | undefined) => (s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+const key = nameKey; // same woman in Hindi script or English letters
 
 export function checkContinuity(
   note: {

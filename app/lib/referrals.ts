@@ -1,3 +1,4 @@
+import { nameKey as nameKeyOf } from "./nameKey";
 // Shared referral rules for the ASHA app and the PHC dashboard.
 // A referral = a confirmed visit with at least one danger sign "present".
 
@@ -81,13 +82,13 @@ export function unseenCountByName(rows: ReferralRow[]): Map<string, number> {
   const m = new Map<string, number>();
   for (const r of rows) {
     if (!isReferral(r) || isSeen(r)) continue;
-    const k = (r.beneficiary_name ?? "").trim().toLowerCase();
+    const k = nameKeyOf(r.beneficiary_name);
     if (!k) continue;
     m.set(k, (m.get(k) ?? 0) + 1);
   }
   return m;
 }
-export const nameKey = (r: ReferralRow) => (r.beneficiary_name ?? "").trim().toLowerCase();
+export const nameKey = (r: ReferralRow) => nameKeyOf(r.beneficiary_name);
 
 // One-tap WhatsApp reminder (click-to-chat: no API, no cost, any phone).
 export function reminderLink(r: ReferralRow, hours: number, repeat: number): string {

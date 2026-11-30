@@ -1,22 +1,22 @@
 {
-  "run_at": "2026-11-30T05:40:38.193Z",
+  "run_at": "2026-11-30T06:24:29.885Z",
   "mode": "guards",
   "base_url": null,
-  "passed": 31,
-  "total": 31,
+  "passed": 32,
+  "total": 32,
   "rows": [
     {
       "id": "G2-followup-inferred",
       "why": "AI guessed a follow-up from a danger sign; she never said it",
       "pass": true,
-      "ms": 1,
+      "ms": 2,
       "misses": []
     },
     {
       "id": "followup-spoken",
       "why": "A follow-up she did say must be kept",
       "pass": true,
-      "ms": 1,
+      "ms": 0,
       "misses": []
     },
     {
@@ -30,14 +30,14 @@
       "id": "iron-taking-true",
       "why": "A true 'taking' must not be cleared by the negation guard",
       "pass": true,
-      "ms": 0,
+      "ms": 1,
       "misses": []
     },
     {
       "id": "G8-goli-misheard",
       "why": "Engine wrote गली for goli; the negation still sits next to आयरन",
       "pass": true,
-      "ms": 1,
+      "ms": 0,
       "misses": []
     },
     {
@@ -58,7 +58,7 @@
       "id": "danger-absent-unspoken",
       "why": "A sign never asked about must not be saved as 'absent' (silent miss)",
       "pass": true,
-      "ms": 0,
+      "ms": 1,
       "misses": []
     },
     {
@@ -72,7 +72,7 @@
       "id": "G11-nutrition-inferred",
       "why": "AI called her 'thin' from pallor; nutrition was never discussed",
       "pass": true,
-      "ms": 1,
+      "ms": 0,
       "misses": []
     },
     {
@@ -211,6 +211,13 @@
     {
       "id": "continuity-age-went-down",
       "why": "26 last time, says 24 → ask",
+      "pass": true,
+      "ms": 0,
+      "misses": []
+    },
+    {
+      "id": "continuity-name-hindi-script",
+      "why": "Chrome wrote 'फूलमती'; last visit was 'Phoolmati' → same woman, ask",
       "pass": true,
       "ms": 0,
       "misses": []
