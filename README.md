@@ -31,19 +31,28 @@ Without Docker: `npm install && npm run dev`.
 5. Tap **🔊 सुनें** to hear the Hindi read-back. Tap **पुष्टि करें और सेव करें**.
 6. Open **PHC Dashboard** (footer link) to see the visit flagged.
 
-Also try **किशोरी (10–19)** → *HIGH-RISK · severe anaemia* for the adolescent-girl flow.
+Also try **Adolescent girl (10–19)** → *HIGH-RISK · severe anaemia* for the adolescent-girl flow.
 
 ## Optional: go live
 
 Set any of these before `docker compose up` (shell or a `.env` file):
 
-| Variable | Enables |
-|---|---|
-| `ANTHROPIC_API_KEY` | Live AI structuring of your own speech (Claude Haiku) |
-| `SUPABASE_URL` + `SUPABASE_SERVICE_KEY` | Saved visits persist (run `supabase-schema.sql` first) |
+None are required. With no keys, every screen runs on built-in demo samples.
 
-Voice capture uses the browser's speech recognition (Chrome). Use it on
-`localhost` or HTTPS.
+| Variable | Required? | Enables | Where to get it |
+|---|---|---|---|
+| `ANTHROPIC_API_KEY` | Optional | Live AI structuring of your own speech | console.anthropic.com → API keys |
+| `ASHA_MODEL` | Optional | Model choice (default `claude-haiku-4-5`) | — |
+| `SUPABASE_URL` | Optional | Saved visits persist (run `supabase-schema.sql` first) | Supabase → Project Settings → API (full URL or project ref) |
+| `SUPABASE_SERVICE_KEY` | Optional, with the URL | Server-side database writes; never sent to the browser | Supabase → Project Settings → API keys (secret key) |
+| `SARVAM_API_KEY` | Optional | Sarvam speech-to-text (Saaras v3, Hindi/Hinglish) for phones without browser speech, plus `scripts/voiceover.mjs` | dashboard.sarvam.ai → API keys |
+
+Copy `.env.example` to `.env.local` (for `npm run dev`) or `.env` (for Docker). Never commit either file.
+
+Check what is live: `curl http://localhost:3000/api/status`.
+
+Voice capture uses the browser's speech recognition (Chrome) by default, on
+`localhost` or HTTPS. Without it, the app switches to Sarvam when the key is set.
 
 ## How it works
 
