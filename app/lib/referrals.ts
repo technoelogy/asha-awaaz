@@ -15,6 +15,24 @@ export interface ReferralRow {
   } | null;
 }
 
+export const SIGN_EN: Record<string, string> = {
+  severe_headache: "Severe headache",
+  blurred_vision: "Blurred vision",
+  swelling: "Swelling",
+  bleeding: "Bleeding",
+  reduced_fetal_movement: "Baby moving less",
+  severe_pallor: "Severe pallor",
+  breathlessness: "Breathlessness",
+  heavy_bleeding: "Heavy bleeding",
+};
+
+export function waitTextEnShort(hours: number): string {
+  if (hours < 1) return "just now";
+  if (hours < 24) return `${Math.floor(hours)} h`;
+  const d = Math.floor(hours / 24);
+  return `${d} day${d > 1 ? "s" : ""}`;
+}
+
 export const SIGN_HI: Record<string, string> = {
   severe_headache: "तेज़ सिरदर्द",
   blurred_vision: "धुंधला दिखना",

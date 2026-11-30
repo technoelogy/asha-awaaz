@@ -33,10 +33,10 @@ function fmt(ms: number): string {
 }
 
 const SOURCE_HINT: Record<string, string> = {
-  browser: "बोलिए — Chrome में आवाज़ से लिखेगा",
-  wispr: "Wispr से हिंदी या हिंग्लिश में बोलिए",
-  sarvam: "Sarvam · भारतीय भाषाओं का इंजन · 30 सेकंड तक",
-  mock: "डेमो मोड — नीचे सैंपल चुनें",
+  browser: "Speak · Chrome writes it down",
+  wispr: "Speak in Hindi or Hinglish with Wispr",
+  sarvam: "Sarvam · Indian-language engine · up to 30 s",
+  mock: "Demo mode · pick a sample below",
 };
 
 export default function MicCapture({
@@ -138,16 +138,16 @@ export default function MicCapture({
   const canStructure = transcript.trim().length > 0 && !busy && !transcribing;
 
   const micLabel = recording
-    ? `सुन रहे हैं… ${fmt(voice.elapsedMs)}${capped ? " / 0:29" : ""} · रोकने के लिए टैप करें`
+    ? `Listening… ${fmt(voice.elapsedMs)}${capped ? " / 0:29" : ""} · tap to stop`
     : transcribing
-      ? "समझ रहे हैं…"
-      : "बोलने के लिए टैप करें";
+      ? "Understanding…"
+      : "Tap to speak";
 
   const samplesBlock = (
     <div className="aa-samples" data-first={demoFirst}>
       <div className="aa-samples-head">
         {demoFirst
-          ? "एक सैंपल चुनिए · Tap a sample to try"
+          ? "Tap a sample to try"
           : "Demo samples"}
       </div>
       {samples.map((s) => (
@@ -167,8 +167,8 @@ export default function MicCapture({
 
   return (
     <div className="aa-card">
-      <h1 className="aa-h1">नई विज़िट दर्ज करें</h1>
-      <p className="aa-sub">बस बोलिए। ज़रूरत हो तो नीचे लिख भी सकती हैं।</p>
+      <h1 className="aa-h1">Log the visit</h1>
+      <p className="aa-sub">Just speak. You can also type below. · बस बोलिए।</p>
 
       {demoFirst && samplesBlock}
 
@@ -191,7 +191,7 @@ export default function MicCapture({
 
       {sarvamReady && (
         <div className="aa-row aa-engine">
-          <span className="aa-field-label" style={{ margin: 0 }}>आवाज़ इंजन</span>
+          <span className="aa-field-label" style={{ margin: 0 }}>Voice engine</span>
           <div className="aa-seg" role="group" aria-label="speech engine">
             <button
               type="button"
@@ -215,25 +215,25 @@ export default function MicCapture({
 
       {voice.error && <p className="aa-error">{voice.error}</p>}
 
-      <div className="aa-field-label">सुनी गई बात (transcript)</div>
+      <div className="aa-field-label">What was heard (transcript)</div>
       <textarea
         ref={taRef}
         className="aa-transcript"
         value={transcript}
         onChange={(e) => handleEdit(e.target.value)}
-        placeholder="उदाहरण: सुनीता देवी, उम्र 24 साल, 28वां हफ़्ता, बी पी नॉर्मल, आयरन गोली ले रही है…"
+        placeholder="Example: Sunita Devi, 24 saal, 28 hafte, BP normal, iron goli le rahi hai…"
         dir="auto"
       />
 
       <div className="aa-row" style={{ marginTop: 12 }}>
-        <span className="aa-field-label" style={{ margin: 0 }}>भाषा</span>
+        <span className="aa-field-label" style={{ margin: 0 }}>Language</span>
         <div className="aa-seg" role="group" aria-label="language">
           <button
             type="button"
             aria-pressed={language === "hi"}
             onClick={() => setLanguage("hi")}
           >
-            हिंदी
+            Hindi
           </button>
           <button
             type="button"
@@ -251,7 +251,7 @@ export default function MicCapture({
         disabled={!canStructure}
         onClick={submit}
       >
-        {busy ? "समझ रहे हैं…" : "समझें और जाँचें →"}
+        {busy ? "Understanding…" : "Check what was heard →"}
       </button>
       {inputError && (
         <p className="aa-error" role="alert">
@@ -261,8 +261,8 @@ export default function MicCapture({
       {!canStructure && !busy && (
         <p className="aa-hint">
           {demoFirst
-            ? "ऊपर एक सैंपल चुनिए, फिर यह बटन चालू होगा।"
-            : "पहले बोलिए या नीचे एक सैंपल चुनिए।"}
+            ? "Pick a sample above to turn this on."
+            : "Speak first, or pick a sample below."}
         </p>
       )}
 

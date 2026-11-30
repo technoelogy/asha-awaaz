@@ -32,7 +32,7 @@ export function checkTranscript(text: string): InputVerdict {
     return {
       ok: false,
       reason: "too_short",
-      message: "बहुत कम सुनाई दिया। नाम, उम्र और जाँच की बात बोलिए या लिखिए।",
+      message: "Too little was heard. Say her name, age and what you checked.",
     };
   }
 
@@ -41,7 +41,7 @@ export function checkTranscript(text: string): InputVerdict {
     return {
       ok: false,
       reason: "gibberish",
-      message: "यह बात समझ नहीं आई। कृपया फिर से बोलिए या साफ़ लिखिए।",
+      message: "That could not be understood. Please speak again, or type it clearly.",
     };
   }
   return { ok: true };

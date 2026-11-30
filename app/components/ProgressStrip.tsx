@@ -20,6 +20,7 @@ export default function ProgressStrip({ current }: { current: number }) {
           aria-current={i === current ? "step" : undefined}
         >
           <span className="aa-step-num">{i < current ? "✓" : i + 1}</span>
+          <span className="aa-step-en">{s.en}</span>
           <span className="aa-step-hi">{s.hi}</span>
         </li>
       ))}

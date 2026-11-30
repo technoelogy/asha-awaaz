@@ -7,7 +7,8 @@
 import { useEffect, useState } from "react";
 import {
   OVERDUE_HOURS,
-  SIGN_HI,
+  SIGN_EN,
+  waitTextEnShort,
   hoursWaiting,
   isReferral,
   isSeen,
@@ -15,7 +16,6 @@ import {
   presentSigns,
   reminderLink,
   unseenCountByName,
-  waitText,
   type ReferralRow,
 } from "../lib/referrals";
 
@@ -53,8 +53,8 @@ export default function ReferralStatus() {
   return (
     <section className="aa-card aa-refs" aria-label="My referrals">
       <p className="aa-refs-title">
-        मेरे रेफ़रल <span>· My referrals</span>
-        {waiting > 0 && <em className="aa-refs-count">{waiting} इंतज़ार में</em>}
+        My referrals <span>· मेरे रेफ़रल</span>
+        {waiting > 0 && <em className="aa-refs-count">{waiting} waiting</em>}
       </p>
       <ul>
         {rows.map((r) => {
@@ -69,30 +69,30 @@ export default function ReferralStatus() {
                 <span className="aa-refs-who">
                   <b>{r.beneficiary_name ?? "—"}</b>
                   <small>
-                    {when(r.created_at)} · {presentSigns(r).map((k) => SIGN_HI[k] ?? k).join(" · ")}
+                    {when(r.created_at)} · {presentSigns(r).map((k) => SIGN_EN[k] ?? k).join(" · ")}
                   </small>
                 </span>
                 <span className="aa-refs-status">
                   {seen
-                    ? `✓ PHC ने देखा · ${when(seen)}`
+                    ? `✓ Seen by PHC · ${when(seen)}`
                     : overdue
-                      ? `⚠ ${waitText(hrs)} से इंतज़ार`
-                      : `⏳ ${waitText(hrs)} से इंतज़ार`}
+                      ? `⚠ Waiting ${waitTextEnShort(hrs)}`
+                      : `⏳ Waiting ${waitTextEnShort(hrs)}`}
                 </span>
               </div>
               {repeat >= 2 && (
-                <p className="aa-refs-flag">🔁 {repeat} बार रेफर · अब तक नहीं देखा</p>
+                <p className="aa-refs-flag">🔁 Referred {repeat} times · not seen yet</p>
               )}
               {(overdue || repeat >= 2) && (
                 <a className="aa-refs-remind" href={reminderLink(r, hrs, repeat)} target="_blank" rel="noreferrer">
-                  📲 PHC को याद दिलाएँ
+                  📲 Remind the PHC
                 </a>
               )}
             </li>
           );
         })}
       </ul>
-      <p className="aa-refs-note">24 घंटे में न देखा जाए तो लाल हो जाता है।</p>
+      <p className="aa-refs-note">Turns red if not seen within 24 hours.</p>
     </section>
   );
 }

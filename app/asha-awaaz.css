@@ -472,3 +472,7 @@
   background: var(--aa-warn-bg); color: var(--aa-ink); font-size: 0.9rem;
 }
 .aa-continuity-row p { margin: 0 0 8px; line-height: 1.5; }
+
+/* English-first labels with a smaller Hindi line (30 Nov) */
+.aa-step-en { font-size: 0.78rem; font-weight: 700; line-height: 1.1; }
+.aa-step .aa-step-hi { font-size: 0.64rem; font-weight: 500; opacity: 0.8; line-height: 1.1; }

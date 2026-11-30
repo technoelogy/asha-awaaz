@@ -41,17 +41,17 @@ export default function ContinuityCheck({
   return (
     <div className="aa-continuity" role="alert">
       {flags.map((f: ContinuityFlag) => {
-        const unit = f.field === "gestational_week" ? "हफ्ते" : "साल";
-        const what = f.field === "gestational_week" ? "गर्भ" : "उम्र";
+        const unit = f.field === "gestational_week" ? "weeks" : "years";
+        const what = f.field === "gestational_week" ? "pregnancy" : "age";
         return (
           <div key={f.field} className="aa-continuity-row">
             <p>
-              <b>पिछली विज़िट ({fmtDate(f.prevDate)})</b> में {what} {f.prevValue} {unit} {f.field === "age" ? "थी" : "था"}।{" "}
+              <b>Last visit ({fmtDate(f.prevDate)}):</b> {what} {f.prevValue} {unit}.{" "}
               {f.field === "gestational_week"
-                ? `${f.daysAgo} दिन बाद अब लगभग ${f.expected} ${unit} होना चाहिए।`
-                : `उम्र कम नहीं हो सकती।`}{" "}
+                ? `${f.daysAgo} days later, it should be about ${f.expected} ${unit}.`
+                : `Age cannot go down.`}{" "}
               <b>
-                {f.said} {unit} सही है?
+                Is {f.said} {unit} right?
               </b>
             </p>
             <div className="aa-row">
@@ -61,10 +61,10 @@ export default function ContinuityCheck({
                 data-variant="ghost"
                 onClick={() => setKept(new Set(kept).add(`${f.field}:${f.said}`))}
               >
-                हाँ, {f.said} सही है
+                Yes, {f.said} is right
               </button>
               <button type="button" className="aa-btn aa-btn-sm" onClick={() => onFix(f.field, f.expected)}>
-                {f.expected} करें
+                Change to {f.expected}
               </button>
             </div>
           </div>

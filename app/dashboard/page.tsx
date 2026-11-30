@@ -53,14 +53,14 @@ const IRON_LABEL: Record<string, string> = {
 
 // Short Hindi-script labels for danger signs flagged on a row (both cohorts).
 const DANGER_SHORT: Record<string, string> = {
-  severe_headache: "सिरदर्द",
-  blurred_vision: "धुंधला",
-  swelling: "सूजन",
-  bleeding: "रक्तस्राव",
-  reduced_fetal_movement: "हलचल कम",
-  severe_pallor: "पीलापन",
-  breathlessness: "साँस",
-  heavy_bleeding: "रक्तस्राव",
+  severe_headache: "Headache",
+  blurred_vision: "Blurred vision",
+  swelling: "Swelling",
+  bleeding: "Bleeding",
+  reduced_fetal_movement: "Less movement",
+  severe_pallor: "Pallor",
+  breathlessness: "Breathless",
+  heavy_bleeding: "Bleeding",
 };
 
 function cohortOf(r: VisitRow): Cohort {
@@ -263,7 +263,7 @@ export default function DashboardPage() {
                       <td className="phc-name">{r.beneficiary_name ?? "—"}</td>
                       <td>
                         <span className="phc-cohort" data-cohort={cohort}>
-                          {cohort === "adolescent" ? "किशोरी" : "गर्भवती"}
+                          {cohort === "adolescent" ? "Adolescent" : "Pregnant"}
                         </span>
                       </td>
                       <td>

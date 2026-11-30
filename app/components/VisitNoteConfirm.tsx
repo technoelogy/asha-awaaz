@@ -29,9 +29,9 @@ import {
   readBackSentence,
   askFieldSentence,
   speechSupported,
-  fieldValueHi,
+  fieldValueEn,
   FIELD_LABEL_EN,
-  DANGER_LABEL_HI,
+  DANGER_LABEL_EN,
 } from "../lib/voice";
 
 interface Props {
@@ -45,55 +45,55 @@ interface Props {
 // gestational_week are free input (handled separately); follow_up is boolean.
 const FIELD_OPTIONS: Partial<Record<FieldName, { value: string; label: string }[]>> = {
   bp_status: [
-    { value: "normal", label: "सामान्य" },
-    { value: "high", label: "ज़्यादा" },
-    { value: "low", label: "कम" },
-    { value: "not_measured", label: "नहीं नापा" },
+    { value: "normal", label: "Normal" },
+    { value: "high", label: "High" },
+    { value: "low", label: "Low" },
+    { value: "not_measured", label: "Not measured" },
   ],
   iron_compliance: [
-    { value: "taking", label: "ले रही है" },
-    { value: "not_taking", label: "नहीं ले रही" },
-    { value: "partial", label: "कभी-कभी" },
+    { value: "taking", label: "Taking" },
+    { value: "not_taking", label: "Not taking" },
+    { value: "partial", label: "Sometimes" },
   ],
   in_school: [
-    { value: "studying", label: "स्कूल जाती है" },
-    { value: "dropped_out", label: "छूट गया" },
+    { value: "studying", label: "In school" },
+    { value: "dropped_out", label: "Dropped out" },
   ],
   periods_started: [
-    { value: "yes", label: "हाँ" },
-    { value: "no", label: "नहीं" },
+    { value: "yes", label: "Yes" },
+    { value: "no", label: "No" },
   ],
   period_pattern: [
-    { value: "regular", label: "नियमित" },
-    { value: "irregular", label: "अनियमित" },
-    { value: "very_heavy", label: "बहुत ज़्यादा" },
+    { value: "regular", label: "Regular" },
+    { value: "irregular", label: "Irregular" },
+    { value: "very_heavy", label: "Very heavy" },
   ],
   menstrual_hygiene: [
-    { value: "sanitary_pad", label: "सैनिटरी पैड" },
-    { value: "cloth", label: "कपड़ा" },
-    { value: "other", label: "अन्य" },
+    { value: "sanitary_pad", label: "Sanitary pad" },
+    { value: "cloth", label: "Cloth" },
+    { value: "other", label: "Other" },
   ],
   ifa_compliance: [
-    { value: "taking", label: "ले रही है" },
-    { value: "not_taking", label: "नहीं ले रही" },
-    { value: "partial", label: "कभी-कभी" },
+    { value: "taking", label: "Taking" },
+    { value: "not_taking", label: "Not taking" },
+    { value: "partial", label: "Sometimes" },
   ],
   albendazole: [
-    { value: "taken", label: "ली है" },
-    { value: "not_taken", label: "नहीं ली" },
+    { value: "taken", label: "Taken" },
+    { value: "not_taken", label: "Not taken" },
   ],
   pallor: [
-    { value: "present", label: "है" },
-    { value: "absent", label: "नहीं" },
+    { value: "present", label: "Yes" },
+    { value: "absent", label: "No" },
   ],
   nutrition: [
-    { value: "normal", label: "ठीक" },
-    { value: "thin", label: "दुबली" },
-    { value: "not_measured", label: "नहीं नापा" },
+    { value: "normal", label: "Normal" },
+    { value: "thin", label: "Thin" },
+    { value: "not_measured", label: "Not measured" },
   ],
   marriage_pressure: [
-    { value: "present", label: "है" },
-    { value: "absent", label: "नहीं" },
+    { value: "present", label: "Yes" },
+    { value: "absent", label: "No" },
   ],
 };
 
@@ -195,7 +195,7 @@ export default function VisitNoteConfirm({
   return (
     <div className="aa-card aa-confirm">
       <div className="aa-row" style={{ justifyContent: "space-between" }}>
-        <h1 className="aa-h1">जाँचिए — सही है?</h1>
+        <h1 className="aa-h1">Check: is this right?</h1>
         {speechSupported() && (
           <button
             type="button"
@@ -204,23 +204,23 @@ export default function VisitNoteConfirm({
             onClick={() => speak(readBackSentence(note))}
             aria-label="Read the note aloud in Hindi"
           >
-            🔊 सुनें
+            🔊 Listen
           </button>
         )}
       </div>
       <p className="aa-sub">
         <span className="aa-cohort-tag" data-cohort={note.cohort}>
-          {note.cohort === "adolescent" ? "किशोरी (10–19)" : "गर्भवती (ANC)"}
+          {note.cohort === "adolescent" ? "Adolescent (10–19)" : "Pregnant (ANC)"}
         </span>{" "}
         {remaining > 0
-          ? `${remaining} बात साफ़ नहीं थी — सिर्फ़ उसे ठीक कीजिए।`
-          : "सब साफ़ है। पुष्टि कीजिए।"}
+          ? `${remaining} ${remaining === 1 ? "thing was" : "things were"} not clear. Fix only those.`
+          : "All clear. Confirm and save."}
       </p>
 
       {/* What the engine actually heard: lets her spot a dropped "nahi". */}
       {note.transcript?.verbatim && (
         <details className="aa-heard">
-          <summary>सुनी गई बात देखें · what was heard</summary>
+          <summary>See what was heard · सुनी गई बात</summary>
           <p dir="auto">{note.transcript.verbatim}</p>
         </details>
       )}
@@ -228,9 +228,9 @@ export default function VisitNoteConfirm({
       {/* Danger first: the referral is the most important thing on screen. */}
       {present.length > 0 && (
         <div className="aa-refer" role="alert">
-          <strong>⚠ PHC रेफर कीजिए</strong>
+          <strong>⚠ Refer to PHC today</strong>
           <span>
-            {present.map((s) => DANGER_LABEL_HI[s] ?? s).join(" · ")}
+            {present.map((s) => DANGER_LABEL_EN[s] ?? s).join(" · ")}
           </span>
         </div>
       )}
@@ -248,7 +248,7 @@ export default function VisitNoteConfirm({
                 <div style={{ flex: 1 }}>
                   <div className="aa-fl">{FIELD_LABEL_EN[f]}</div>
                   <div className="aa-fv" data-empty={!set}>
-                    {set ? fieldValueHi(note, f) : "— नहीं बताया —"}
+                    {set ? fieldValueEn(note, f) : "— not said —"}
                   </div>
                   <FieldFixer field={f} hasValue={set} apply={apply} />
                 </div>
@@ -281,14 +281,14 @@ export default function VisitNoteConfirm({
               <dt>
                 {FIELD_LABEL_EN[f]} <span className="aa-edit">✎</span>
               </dt>
-              <dd data-empty={!set}>{set ? fieldValueHi(note, f) : "—"}</dd>
+              <dd data-empty={!set}>{set ? fieldValueEn(note, f) : "—"}</dd>
             </div>
           );
         })}
       </dl>
       {editing && !uncertain.has(editing) && (
         <div className="aa-fieldrow aa-editbox" data-uncertain="true">
-          <div className="aa-fl">{FIELD_LABEL_EN[editing]} · ठीक कीजिए</div>
+          <div className="aa-fl">Correct {FIELD_LABEL_EN[editing]}</div>
           <FieldFixer
             key={editing}
             field={editing}
@@ -298,19 +298,19 @@ export default function VisitNoteConfirm({
         </div>
       )}
       <p className="aa-hint" style={{ textAlign: "left" }}>
-        कुछ गलत सुना गया? उस खाने पर टैप करके ठीक कीजिए।
+        Something heard wrong? Tap that box to fix it.
       </p>
 
       <DangerSignsBlock note={note} onChange={onChange} />
 
       <p className="aa-note">
-        जो बात नहीं बताई गई वो खाली रहेगी, अंदाज़े से कुछ नहीं भरा जाता।
+        What you did not say stays blank. Nothing is guessed.
       </p>
 
       {/* Sticky action bar: confirm is always one thumb-tap away. */}
       <div className="aa-actions">
         <button type="button" className="aa-btn" onClick={onConfirm}>
-          ✓ पुष्टि करें और सेव करें
+          ✓ Confirm and save
         </button>
         <button
           type="button"
@@ -318,7 +318,7 @@ export default function VisitNoteConfirm({
           data-variant="ghost"
           onClick={onRestart}
         >
-          फिर से बोलें
+          Speak again
         </button>
       </div>
     </div>
@@ -349,7 +349,7 @@ function FieldFixer({
             className="aa-btn aa-btn-sm"
             onClick={() => apply(field, null)}
           >
-            ✓ सही है
+            ✓ Correct
           </button>
         )}
         {speechSupported() && (
@@ -360,7 +360,7 @@ function FieldFixer({
             onClick={() => speak(askFieldSentence(field))}
             aria-label="Hear the question"
           >
-            🔊 सवाल
+            🔊 Ask
           </button>
         )}
       </div>
@@ -389,7 +389,7 @@ function FieldFixer({
             data-variant="ghost"
             onClick={() => apply(field, "true")}
           >
-            ज़रूरी है
+            Needed
           </button>
           <button
             type="button"
@@ -397,7 +397,7 @@ function FieldFixer({
             data-variant="ghost"
             onClick={() => apply(field, "false")}
           >
-            ज़रूरी नहीं
+            Not needed
           </button>
         </div>
       )}
@@ -409,7 +409,7 @@ function FieldFixer({
             className="aa-transcript"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={field === "name" ? "या सही नाम बोलिए…" : "या संख्या बोलिए…"}
+            placeholder={field === "name" ? "Or type the right name…" : "Or type the number…"}
             dir="auto"
             inputMode={field === "name" ? "text" : "numeric"}
           />
@@ -422,7 +422,7 @@ function FieldFixer({
               setText("");
             }}
           >
-            ठीक करें
+            Fix
           </button>
           </div>
         </>
@@ -460,7 +460,7 @@ function DangerSignsBlock({
   return (
     <div className="aa-danger" data-alert={present.length > 0}>
       <div className="aa-row" style={{ justifyContent: "space-between" }}>
-        <strong style={{ fontSize: "0.9rem" }}>खतरे के संकेत · danger signs</strong>
+        <strong style={{ fontSize: "0.9rem" }}>Danger signs · खतरे के संकेत</strong>
         {unclear.length > 0 && (
           <button
             type="button"
@@ -468,7 +468,7 @@ function DangerSignsBlock({
             data-variant="ghost"
             onClick={markAllClear}
           >
-            सब ठीक हैं
+            All fine
           </button>
         )}
       </div>
@@ -478,7 +478,7 @@ function DangerSignsBlock({
           const status = dangerSignStatus(note, s);
           return (
             <li key={s} className="aa-danger-row" data-status={status}>
-              <span className="aa-danger-name">{DANGER_LABEL_HI[s] ?? s}</span>
+              <span className="aa-danger-name">{DANGER_LABEL_EN[s] ?? s}</span>
               <div className="aa-seg" role="group">
                 <button
                   type="button"
@@ -486,14 +486,14 @@ function DangerSignsBlock({
                   data-danger="true"
                   onClick={() => setSign(s, "present")}
                 >
-                  है
+                  Yes
                 </button>
                 <button
                   type="button"
                   aria-pressed={status === "absent"}
                   onClick={() => setSign(s, "absent")}
                 >
-                  नहीं
+                  No
                 </button>
               </div>
             </li>
@@ -502,7 +502,7 @@ function DangerSignsBlock({
       </ul>
       {unclear.length > 0 && (
         <p className="aa-note" style={{ marginTop: 6 }}>
-          {unclear.length} संकेत पूछे नहीं गए — हर एक पर है/नहीं चुनिए, या “सब ठीक हैं”।
+          {unclear.length} {unclear.length === 1 ? "sign was" : "signs were"} not asked. Choose Yes or No for each, or “All fine”.
         </p>
       )}
     </div>

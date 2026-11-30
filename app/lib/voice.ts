@@ -160,6 +160,67 @@ export function fieldValueHi(note: VisitNote, field: FieldName): string {
   }
 }
 
+// English value phrasing per field, for on-screen display (the spoken
+// read-back stays Hindi). Returns "Not said" when unset.
+export function fieldValueEn(note: VisitNote, field: FieldName): string {
+  const UNSET = "Not said";
+  const a = note.adolescent;
+  switch (field) {
+    case "name":
+      return note.beneficiary.name ?? UNSET;
+    case "age":
+      return note.beneficiary.age.value != null ? `${note.beneficiary.age.value} years` : UNSET;
+    case "gestational_week":
+      return note.beneficiary.gestational_week != null ? `Week ${note.beneficiary.gestational_week}` : UNSET;
+    case "bp_status":
+      return note.assessment.bp_status
+        ? { normal: "Normal", high: "High", low: "Low", not_measured: "Not measured" }[note.assessment.bp_status]
+        : UNSET;
+    case "iron_compliance":
+      return note.assessment.iron_compliance
+        ? { taking: "Taking", not_taking: "Not taking", partial: "Sometimes" }[note.assessment.iron_compliance]
+        : UNSET;
+    case "in_school":
+      return a.in_school ? { studying: "In school", dropped_out: "Dropped out" }[a.in_school] : UNSET;
+    case "periods_started":
+      return a.periods_started ? { yes: "Yes", no: "No" }[a.periods_started] : UNSET;
+    case "period_pattern":
+      return a.period_pattern
+        ? { regular: "Regular", irregular: "Irregular", very_heavy: "Very heavy" }[a.period_pattern]
+        : UNSET;
+    case "menstrual_hygiene":
+      return a.menstrual_hygiene
+        ? { sanitary_pad: "Sanitary pad", cloth: "Cloth", other: "Other" }[a.menstrual_hygiene]
+        : UNSET;
+    case "ifa_compliance":
+      return a.ifa_compliance
+        ? { taking: "Taking", not_taking: "Not taking", partial: "Sometimes" }[a.ifa_compliance]
+        : UNSET;
+    case "albendazole":
+      return a.albendazole ? { taken: "Taken", not_taken: "Not taken" }[a.albendazole] : UNSET;
+    case "pallor":
+      return a.pallor === "present" ? "Yes" : a.pallor === "absent" ? "No" : UNSET;
+    case "nutrition":
+      return a.nutrition ? { normal: "Normal", thin: "Thin", not_measured: "Not measured" }[a.nutrition] : UNSET;
+    case "marriage_pressure":
+      return a.marriage_pressure === "present" ? "Yes" : a.marriage_pressure === "absent" ? "No" : UNSET;
+    case "follow_up":
+      return note.follow_up.needed == null ? UNSET : note.follow_up.needed ? "Needed" : "Not needed";
+  }
+}
+
+// English labels for danger signs, both cohorts (on-screen; Hindi stays for audio).
+export const DANGER_LABEL_EN: Record<string, string> = {
+  severe_headache: "Severe headache",
+  blurred_vision: "Blurred vision",
+  swelling: "Swelling of hands/face",
+  bleeding: "Bleeding",
+  reduced_fetal_movement: "Baby moving less",
+  severe_pallor: "Severe pallor",
+  breathlessness: "Breathlessness",
+  heavy_bleeding: "Heavy bleeding",
+};
+
 // Hindi labels for danger signs, both cohorts.
 export const DANGER_LABEL_HI: Record<string, string> = {
   // pregnant (HRP)

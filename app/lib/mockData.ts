@@ -24,7 +24,7 @@ export interface MockSample {
 export const MOCK_SAMPLES: MockSample[] = [
   {
     id: "clean-hinglish",
-    label: "गर्भवती · Clean · Hinglish · all fields clear",
+    label: "Pregnant · Clean · Hinglish · all fields clear",
     cohort: "pregnant",
     language: "hi-en",
     transcript:
@@ -66,7 +66,7 @@ export const MOCK_SAMPLES: MockSample[] = [
   },
   {
     id: "noisy-bp",
-    label: "गर्भवती · Noisy · BP field unclear (baby crying)",
+    label: "Pregnant · Noisy · BP field unclear (baby crying)",
     cohort: "pregnant",
     language: "hi",
     transcript:
@@ -104,7 +104,7 @@ export const MOCK_SAMPLES: MockSample[] = [
   },
   {
     id: "bhojpuri-accent",
-    label: "गर्भवती · Bhojpuri accent · HIGH-RISK (refer)",
+    label: "Pregnant · Bhojpuri accent · HIGH-RISK (refer)",
     cohort: "pregnant",
     language: "hi",
     transcript:
@@ -146,7 +146,7 @@ export const MOCK_SAMPLES: MockSample[] = [
   },
   {
     id: "adolescent-clean",
-    label: "किशोरी · Clean · in school, IFA on track",
+    label: "Adolescent · Clean · in school, IFA on track",
     cohort: "adolescent",
     language: "hi-en",
     transcript:
@@ -196,7 +196,7 @@ export const MOCK_SAMPLES: MockSample[] = [
   },
   {
     id: "adolescent-anemia",
-    label: "किशोरी · HIGH-RISK · severe anaemia (refer)",
+    label: "Adolescent · HIGH-RISK · severe anaemia (refer)",
     cohort: "adolescent",
     language: "hi",
     transcript:

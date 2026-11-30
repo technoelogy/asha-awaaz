@@ -22,19 +22,19 @@ interface Option {
 }
 
 const OPTIONS: Option[] = [
-  { cohort: "pregnant", emoji: "🤰", title: "गर्भवती महिला", sub: "ANC · pregnancy check" },
-  { cohort: "adolescent", emoji: "👧", title: "किशोरी (10–19)", sub: "RKSK / WIFS · anaemia" },
-  { cohort: null, slug: "ncd", emoji: "👩", title: "30+ महिला", sub: "NCD screening · जल्द आ रहा है" },
-  { cohort: null, slug: "pnc", emoji: "🤱", title: "नई माँ", sub: "PNC · जल्द आ रहा है" },
-  { cohort: null, slug: "hbyc", emoji: "🧒", title: "5 साल से छोटा बच्चा", sub: "Growth · जल्द आ रहा है" },
+  { cohort: "pregnant", emoji: "🤰", title: "Pregnant woman", sub: "गर्भवती महिला · ANC check" },
+  { cohort: "adolescent", emoji: "👧", title: "Adolescent girl (10–19)", sub: "किशोरी · anaemia, RKSK / WIFS" },
+  { cohort: null, slug: "ncd", emoji: "👩", title: "Women 30+", sub: "NCD screening" },
+  { cohort: null, slug: "pnc", emoji: "🤱", title: "New mother", sub: "Postnatal care" },
+  { cohort: null, slug: "hbyc", emoji: "🧒", title: "Child under 5", sub: "Growth" },
 ];
 
 export default function CohortPicker({ onPick }: Props) {
   return (
     <div className="aa-card">
-      <h1 className="aa-h1">यह विज़िट किसके लिए?</h1>
+      <h1 className="aa-h1">Who is this visit for?</h1>
       <p className="aa-sub">
-        Who is this visit for? हर व्यक्ति का अलग रिकॉर्ड बनता है।
+        Each person gets her own record. · यह विज़िट किसके लिए?
       </p>
 
       <div className="aa-cohorts">
@@ -59,7 +59,7 @@ export default function CohortPicker({ onPick }: Props) {
       </div>
 
       <div className="aa-soon">
-        <span className="aa-soon-label">जल्द · coming soon</span>
+        <span className="aa-soon-label">Coming soon · जल्द</span>
         {OPTIONS.filter((o) => o.cohort === null).map((o) => (
           <Link key={o.title} href={`/next/${o.slug}`} className="aa-soon-chip aa-soon-link">
             {o.emoji} {o.title} ›

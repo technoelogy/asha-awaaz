@@ -80,7 +80,7 @@ export default function AshaAwaazApp() {
       setMode(mode);
       setStage("confirm");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "कुछ गड़बड़ हुई");
+      setError(e instanceof Error ? e.message : "Something went wrong");
       setStage("capture");
     }
   }
@@ -106,7 +106,7 @@ export default function AshaAwaazApp() {
     setStage("capture");
   }
 
-  // "+ नई विज़िट" — new beneficiary, choose who it's for again.
+  // "+ New visit" — new beneficiary, choose who it's for again.
   function startNew() {
     stopSpeaking();
     setNote(null);
@@ -122,7 +122,7 @@ export default function AshaAwaazApp() {
             <Link href="/" className="aa-wordmark" style={{ textDecoration: "none" }}>
               ASHA <span>Awaaz</span>
             </Link>
-            <div className="aa-tagline">बोलिए, लिखना नहीं · voice visit log</div>
+            <div className="aa-tagline">Speak, don’t write · बोलिए, लिखना नहीं</div>
           </div>
           <div className="aa-row">
             <span className="aa-chip" data-mode={mode}>
@@ -132,7 +132,7 @@ export default function AshaAwaazApp() {
             {!online && (
               <span className="aa-chip" data-net="offline">
                 <span className="aa-dot" />
-                ऑफ़लाइन
+                Offline
               </span>
             )}
           </div>
@@ -163,7 +163,7 @@ export default function AshaAwaazApp() {
               style={{ alignSelf: "flex-start", marginBottom: 4 }}
               onClick={startNew}
             >
-              ← किसके लिए बदलें
+              ← Change who
             </button>
             <MicCapture
               cohort={cohort}
@@ -177,8 +177,8 @@ export default function AshaAwaazApp() {
 
         {stage === "structuring" && (
           <div className="aa-card">
-            <h1 className="aa-h1">समझ रहे हैं…</h1>
-            <p className="aa-sub">Structuring the visit note. एक पल रुकिए।</p>
+            <h1 className="aa-h1">Understanding…</h1>
+            <p className="aa-sub">Structuring the visit note. One moment.</p>
           </div>
         )}
 
@@ -197,13 +197,13 @@ export default function AshaAwaazApp() {
               ✓
             </div>
             <h1 className="aa-h1" style={{ textAlign: "center" }}>
-              {online ? "विज़िट सेव हो गई" : "विज़िट कतार में है"}
+              {online ? "Visit saved" : "Visit queued"}
             </h1>
             <p className="aa-sub" style={{ textAlign: "center" }}>
               {online
                 ? "Visit saved. PHC record updated."
-                : "नेटवर्क आते ही अपने-आप भेज दी जाएगी।"}
-              {!online && pending > 0 && ` (${pending} कतार में)`}
+                : "It will be sent on its own when the network is back."}
+              {!online && pending > 0 && ` (${pending} waiting)`}
             </p>
             <button
               type="button"
@@ -211,10 +211,10 @@ export default function AshaAwaazApp() {
               data-variant="ghost"
               onClick={() => speak(readBackSentence(note))}
             >
-              🔊 दोबारा सुनें
+              🔊 Listen again
             </button>
             <button type="button" className="aa-btn" onClick={startNew}>
-              + नई विज़िट
+              + New visit
             </button>
           </div>
         )}

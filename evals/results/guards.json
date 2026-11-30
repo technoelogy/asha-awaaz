@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-11-28T13:56:56.736Z",
+  "run_at": "2026-11-30T04:52:23.477Z",
   "mode": "guards",
   "base_url": null,
   "passed": 29,
@@ -30,7 +30,7 @@
       "id": "iron-taking-true",
       "why": "A true 'taking' must not be cleared by the negation guard",
       "pass": true,
-      "ms": 1,
+      "ms": 0,
       "misses": []
     },
     {
@@ -58,21 +58,21 @@
       "id": "danger-absent-unspoken",
       "why": "A sign never asked about must not be saved as 'absent' (silent miss)",
       "pass": true,
-      "ms": 1,
+      "ms": 0,
       "misses": []
     },
     {
       "id": "danger-absent-blanket",
       "why": "'Koi takleef nahi' is a real answer: absent may stay",
       "pass": true,
-      "ms": 0,
+      "ms": 1,
       "misses": []
     },
     {
       "id": "G11-nutrition-inferred",
       "why": "AI called her 'thin' from pallor; nutrition was never discussed",
       "pass": true,
-      "ms": 0,
+      "ms": 2,
       "misses": []
     },
     {
@@ -93,7 +93,7 @@
       "id": "week-out-of-range",
       "why": "Misheard number: week 60 is impossible, so ask, don't save",
       "pass": true,
-      "ms": 1,
+      "ms": 0,
       "misses": []
     },
     {
