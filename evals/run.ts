@@ -27,6 +27,10 @@ function check(c: EvalCase, note: VisitNote): string[] {
   const misses: string[] = [];
   for (const [path, want] of Object.entries(c.expect)) {
     const got = get(note, path);
+    if (want === "__present__") {
+      if (typeof got !== "string" || !got.trim()) misses.push(`${path}: want her words kept, got ${JSON.stringify(got)}`);
+      continue;
+    }
     if (got !== want) misses.push(`${path}: want ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
   }
   for (const f of c.uncertain ?? []) {

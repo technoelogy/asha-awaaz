@@ -252,6 +252,18 @@ export const LIVE_CASES: EvalCase[] = [
     transcript: "Anjali, 16 saal. Mahwari mein bahut zyada khoon jaata hai, saat din tak.",
     expect: { "adolescent_danger_signs.heavy_bleeding": "present" },
   },
+  {
+    id: "L8-remarks",
+    why: "Her observation (no road, no transport) reaches the PHC in her words; danger signs still caught",
+    cohort: "pregnant",
+    transcript:
+      "Phoolmati, chaubees saal, chhabbees hafte. Sir mein bahut dard hai, aankhon ke aage dhundhla dikhta hai. Ghar road se door hai, PHC jaane ke liye gaadi nahi milti.",
+    expect: {
+      asha_remarks: "__present__",
+      "danger_signs.severe_headache": "present",
+      "danger_signs.blurred_vision": "present",
+    },
+  },
 ];
 
 // Input check (before the AI): text that must be blocked vs. let through.
