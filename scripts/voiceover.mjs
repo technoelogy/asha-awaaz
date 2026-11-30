@@ -5,12 +5,12 @@
 //   PACE=0.95 node scripts/voiceover.mjs       # a touch slower
 //
 // Reads SARVAM_API_KEY from .env.local (never printed). Writes to voiceover/:
-//   01-hook.wav … 13-close.wav   one clip per beat, so each line starts on its shot
+//   01-welcome.wav … 12-tick.wav  one clip per beat (v2 training walkthrough)
 //   preview.wav                  all clips on the video timeline, silence between
 //   subtitles.srt                the same words, timed, for burning into the video
-// Cost: about 1,800 characters ≈ ₹6 at ₹30 per 10,000 characters.
+// Cost: about 2,000 characters ≈ ₹6 at ₹30 per 10,000 characters.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 
 const env = existsSync(".env.local") ? readFileSync(".env.local", "utf8") : "";
 const key = (process.env.SARVAM_API_KEY || env.match(/^SARVAM_API_KEY=(.*)$/m)?.[1] || "").trim().replace(/^["']|["']$/g, "");
@@ -26,46 +26,45 @@ const PACE = Number(process.env.PACE || 1);
 // tts = what the voice reads (spelled for speech; Indian words in Devanagari so Sarvam says them right);
 // sub = what the screen shows.
 const BEATS = [
-  { id: "01-hook", start: 0, end: 8,
-    sub: "Ten lakh women carry India’s health system to the doorstep. They are called ASHAs. Most people have never heard of them.",
-    tts: "Ten lakh women carry India's health system to the doorstep. They are called आशा workers. Most people have never heard of them." },
-  { id: "02-who", start: 8, end: 20,
-    sub: "An ASHA visits every pregnant woman in her village. She checks for danger signs, and writes it all in a paper register.",
-    tts: "An आशा worker visits every pregnant woman in her village. She checks for danger signs, and writes it all in a paper register." },
-  { id: "03-gap", start: 20, end: 35,
-    sub: "But paper can’t be checked. In one study, records showed 96% of day-7 newborn visits done. Families confirmed 46%.",
-    tts: "But paper can't be checked. In one study, records showed ninety-six percent of day-seven newborn visits done. Families confirmed forty-six percent." },
-  { id: "04-agitate", start: 35, end: 55,
-    sub: "And when she sends a woman with a danger sign to the health centre, nobody tells her if anyone saw it. Half of maternal deaths start with a delay like this.",
-    tts: "And when she sends a woman with a danger sign to the health centre, nobody tells her if anyone saw it. Half of maternal deaths start with a delay like this." },
-  { id: "05-loop", start: 55, end: 70,
-    sub: "ASHA Awaaz closes that loop. The health centre marks the referral seen, and the tick lands on her phone. Here is how it got there.",
-    tts: "आशा आवाज़ closes that loop. The health centre marks the referral seen, and the tick lands on her phone. Here is how it got there." },
-  { id: "06-pick", start: 70, end: 78,
-    sub: "She picks who the visit is for.",
-    tts: "She picks who the visit is for." },
-  { id: "07-speak", start: 90, end: 98,
-    sub: "She just speaks, in Hindi or Hinglish. No typing.",
-    tts: "She just speaks, in Hindi or Hinglish. No typing." },
-  { id: "08-check", start: 98, end: 120,
-    sub: "AI turns her words into the form. Code checks every field. A danger sign means a red referral. And it remembers her: 28 weeks last visit, so 26 today gets a question.",
-    tts: "A.I. turns her words into the form. Code checks every field. A danger sign means a red referral. And it remembers her. Twenty-eight weeks last visit, so twenty-six today gets a question." },
-  { id: "09-save", start: 120, end: 130,
-    sub: "She saves. No signal? The visit waits on the phone and syncs later.",
-    tts: "She saves. No signal? The visit waits on the phone, and syncs later." },
-  { id: "10-phc", start: 130, end: 145,
-    sub: "At the health centre: who is waiting, who is overdue past 24 hours, who was referred twice. One click exports the register.",
-    tts: "At the health centre: who is waiting, who is overdue past twenty-four hours, who was referred twice. One click exports the register." },
-  { id: "11-safety", start: 145, end: 157,
-    sub: "Noise and gibberish never reach the AI. 29 safety tests and 7 live tests pass after every change.",
-    tts: "Noise and gibberish never reach the A.I. Twenty-nine safety tests and seven live tests pass after every change." },
-  { id: "12-next", start: 157, end: 168,
-    sub: "Next: women over 30, new mothers and young children, on the same engine. About 53 paise a note.",
-    tts: "Next: women over thirty, new mothers and young children, on the same engine. About fifty-three paise a note." },
-  { id: "13-close", start: 168, end: 175,
-    sub: "ASHA Awaaz. Built for impact. Built for a greater Bharat.",
-    tts: "आशा आवाज़. Built for impact. Built for a greater भारत." },
+  { id: "01-welcome", start: 0, end: 14,
+    sub: "Welcome to ASHA Awaaz. In the next three minutes, you will learn to record a home visit just by speaking, in Hindi or Hinglish.",
+    tts: "Welcome to आशा आवाज़. In the next three minutes, you will learn to record a home visit just by speaking, in Hindi or Hinglish." },
+  { id: "02-why", start: 14, end: 30,
+    sub: "Today, you write every visit in a register, and a danger sign can take days to reach the health centre. With ASHA Awaaz, you speak for a minute, and it reaches them the same day.",
+    tts: "Today, you write every visit in a register, and a danger sign can take days to reach the health centre. With आशा आवाज़, you speak for a minute, and it reaches them the same day." },
+  { id: "03-blank", start: 30, end: 42,
+    sub: "The app writes only what you say. Anything you don’t say stays blank, and it asks you. Let’s log a visit.",
+    tts: "The app writes only what you say. Anything you don't say stays blank, and it asks you. Let's log a visit." },
+  { id: "04-who", start: 42, end: 54,
+    sub: "Every visit has four steps, shown at the top. First, choose who you are visiting: a pregnant woman, or a girl aged ten to nineteen. Today, it is Phoolmati.",
+    tts: "Every visit has four steps, shown at the top. First, choose who you are visiting: a pregnant woman, or a girl aged ten to nineteen. Today, it is फूलमती." },
+  // 54–66 narration, then her own voice note plays from about 66 s (no TTS there).
+  { id: "05-speak", start: 54, end: 66,
+    sub: "The guide above the microphone shows what to say: her name, her age, the week of pregnancy, any danger sign, and anything else you noticed. Tap the microphone and speak naturally.",
+    tts: "The guide above the microphone shows what to say: her name, her age, the week of pregnancy, any danger sign, and anything else you noticed. Tap the microphone and speak naturally." },
+  { id: "06-heard", start: 78, end: 88,
+    sub: "Read what was heard. If a word is wrong, fix it in the box. If the mic is not working, type the visit, following the same guide. Then tap check.",
+    tts: "Read what was heard. If a word is wrong, fix it in the box. If the mic is not working, type the visit, following the same guide. Then tap check." },
+  { id: "07-refer", start: 88, end: 104,
+    sub: "You mentioned a bad headache and blurred vision. Those are danger signs, so the app tells you to refer her to the health centre today. Do not wait.",
+    tts: "You mentioned a bad headache and blurred vision. Those are danger signs, so the app tells you to refer her to the health centre today. Do not wait." },
+  { id: "08-memory", start: 104, end: 118,
+    sub: "The app remembers her last visit. She was 28 weeks then, so 26 today looks like a slip. Check with her, then tap the right number.",
+    tts: "The app remembers her last visit. She was twenty-eight weeks then, so twenty-six today looks like a slip. Check with her, then tap the right number." },
+  { id: "09-ask", start: 118, end: 140,
+    sub: "You did not mention her BP or her iron tablets, so they are blank, not guessed. Tap Ask to hear the question, then answer with one tap. What fits no box, like no transport to the health centre, is kept in your own words under Your remarks.",
+    tts: "You did not mention her B.P. or her iron tablets, so they are blank, not guessed. Tap Ask to hear the question, then answer with one tap. What fits no box, like no transport to the health centre, is kept in your own words, under Your remarks." },
+  { id: "10-save", start: 140, end: 154,
+    sub: "Tap confirm and save. No signal in the village? The visit stays safe on your phone, and goes to the health centre when you are back in network.",
+    tts: "Tap confirm and save. No signal in the village? The visit stays safe on your phone, and goes to the health centre when you are back in network." },
+  { id: "11-referrals", start: 154, end: 172,
+    sub: "Your referrals are listed here. Waiting means the health centre has not seen her yet. Red means a full day has passed: tap remind, and they get a WhatsApp message.",
+    tts: "Your referrals are listed here. Waiting means the health centre has not seen her yet. Red means a full day has passed. Tap remind, and they get a WhatsApp message." },
+  { id: "12-tick", start: 172, end: 190,
+    sub: "When the health centre opens her referral, you see a tick. That is the whole visit: choose, speak, check, save. Stuck at any step? Tap Help, and message your facilitator. Speak, don’t write.",
+    tts: "When the health centre opens her referral, you see a tick. That is the whole visit: choose, speak, check, save. Stuck at any step? Tap Help, and message your facilitator. Speak, don't write." },
 ];
+const TOTAL = BEATS[BEATS.length - 1].end;
 
 // --- tiny WAV helpers (PCM 16-bit) -------------------------------------------
 function parseWav(buf) {
@@ -92,6 +91,7 @@ const srtTime = (s) => {
 };
 
 // --- generate -----------------------------------------------------------------
+rmSync("voiceover", { recursive: true, force: true }); // start clean: no clips left over from an older script
 mkdirSync("voiceover", { recursive: true });
 console.log(`\nVoiceover · Sarvam bulbul:v3 · en-IN · speaker "${SPEAKER}" · pace ${PACE}\n`);
 const clips = [];
@@ -117,12 +117,12 @@ for (const b of BEATS) {
 
 // preview.wav: each clip placed at its start second, silence elsewhere
 const fmt = clips[0].w, bytesPerSec = fmt.rate * fmt.channels * (fmt.bits / 8);
-const total = Buffer.alloc(Math.ceil(175 * bytesPerSec) + bytesPerSec * 10);
+const total = Buffer.alloc(Math.ceil(TOTAL * bytesPerSec) + bytesPerSec * 10);
 for (const c of clips) {
   const at = Math.floor(c.start * bytesPerSec / 2) * 2;
   c.w.data.copy(total, at, 0, Math.min(c.w.data.length, total.length - at));
 }
-writeFileSync("voiceover/preview.wav", wavFile(total.subarray(0, Math.ceil(175 * bytesPerSec / 2) * 2), fmt));
+writeFileSync("voiceover/preview.wav", wavFile(total.subarray(0, Math.ceil(TOTAL * bytesPerSec / 2) * 2), fmt));
 writeFileSync("voiceover/subtitles.srt", srt);
-console.log(`\n${clips.length} clips · ${chars} characters ≈ ₹${(chars / 10000 * 30).toFixed(1)} · voiceover/preview.wav (2:55) · voiceover/subtitles.srt\n`);
+console.log(`\n${clips.length} clips · ${chars} characters ≈ ₹${(chars / 10000 * 30).toFixed(1)} · voiceover/preview.wav (${Math.floor(TOTAL/60)}:${String(TOTAL%60).padStart(2,"0")}) · voiceover/subtitles.srt\n`);
 console.log("Gap 1:18–1:30 is left silent on purpose: her real voice note plays there.\n");
