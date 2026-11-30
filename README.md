@@ -9,6 +9,12 @@ a PHC dashboard. She never fills an English form.
 
 Built for the Scaler × Wispr **Build for Bharat** hackathon · Theme: **Healthcare access**.
 
+| | |
+|---|---|
+| ▶ **Video walkthrough** (3 min) | https://youtu.be/assUCXM8HaA |
+| **Live app** | https://asha-awaaz.vercel.app/visit |
+| **PHC dashboard** | https://asha-awaaz.vercel.app/dashboard |
+
 ## Start it (one command, no keys needed)
 
 ```bash
