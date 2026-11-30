@@ -11,7 +11,7 @@ Built for the Scaler × Wispr **Build for Bharat** hackathon · Theme: **Healthc
 
 | | |
 |---|---|
-| ▶ **Video walkthrough** (3 min) | https://youtu.be/assUCXM8HaA |
+| ▶ **Video walkthrough** (2:56) | https://youtu.be/2uaZaAzEEYU |
 | **Live app** | https://asha-awaaz.vercel.app/visit |
 | **PHC dashboard** | https://asha-awaaz.vercel.app/dashboard |
 
