@@ -34,7 +34,7 @@ const MOTIF: { lang: string; text: string }[] = [
   { lang: "pa", text: "ਸਿਹਤਮੰਦ ਔਰਤ, ਸਸ਼ਕਤ ਭਾਰਤ" },
   { lang: "or", text: "ସୁସ୍ଥ ନାରୀ, ସଶକ୍ତ ଭାରତ" },
   { lang: "ur", text: "صحت مند عورت، مضبوط بھارت" },
-  { lang: "en", text: "A healthy woman, a stronger Bharat" },
+  { lang: "en", text: "For a healthy woman, for a stronger Bharat" },
 ];
 
 type Status = "live" | "next" | "pilot" | "scale";
@@ -172,7 +172,7 @@ export default function Home() {
             <h1 className="ln-h1">
               ASHA Awaaz
               <br />
-              <em>for a healthy woman, a stronger Bharat.</em>
+              <em>for a healthy woman, for a stronger Bharat.</em>
             </h1>
             <p className="ln-lede">
               India&apos;s 10 lakh+ ASHA workers visit pregnant women at their
@@ -392,7 +392,7 @@ export default function Home() {
         <p className="ln-close-hi" lang="hi">
           स्वस्थ नारी, सशक्त भारत
         </p>
-        <p className="ln-close-en">A healthy woman, a stronger Bharat.</p>
+        <p className="ln-close-en">For a healthy woman, for a stronger Bharat.</p>
         <p className="ln-close-line">
           Built for impact. <em>Built for a greater Bharat.</em>
         </p>
