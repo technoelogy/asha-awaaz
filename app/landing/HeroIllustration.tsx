@@ -227,6 +227,8 @@ export default function HeroIllustration() {
               opacity="0.9"
             />
             <path d="M356 488 h66" stroke="#ca2325" strokeWidth="4" />
+            <ellipse className="ln-foot-a" cx="374" cy="493" rx="10" ry="4" fill="#b9805a" stroke="none" />
+            <ellipse className="ln-foot-b" cx="404" cy="493" rx="10" ry="4" fill="#b9805a" stroke="none" />
             <path d="M408 318 c10 6 14 18 14 30 c-2 -14 -6 -24 4 -34" />
             <rect x="419" y="300" width="10" height="18" rx="2" fill={ink} />
             <path d="M376 318 L424 396" opacity="0.7" />
@@ -241,6 +243,14 @@ export default function HeroIllustration() {
             <path d="M418 396 h10 M423 391 v10" stroke="#fff" />
           </g>
         </g>
+      </g>
+
+      {/* she greets the ASHA */}
+      <g className="ln-bubble">
+        <rect x="470" y="282" width="128" height="34" rx="17" fill="#fff" stroke="#1d2c3b" strokeWidth="1.5" />
+        <path d="M528 316 l-6 14 l16 -14" fill="#fff" stroke="#1d2c3b" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M523 315 h16" stroke="#fff" strokeWidth="3" />
+        <text x="534" y="304" textAnchor="middle" fontSize="14" fontWeight="600" fill="#1d2c3b" fontFamily="system-ui, sans-serif">Namaste, didi 🙏</text>
       </g>
 
       {/* voice waves from the phone */}

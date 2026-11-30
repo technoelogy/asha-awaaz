@@ -364,3 +364,24 @@
 @media (min-width: 1600px) {
   .ln-nav, .ln-hero { width: min(100% - 64px, 1440px); }
 }
+
+/* v5 hero: a 14 s loop. She walks in from her bicycle, the woman greets her,
+   she speaks the visit, the record leaves for the PHC, then the scene resets. */
+.ln-asha { animation: ln-walk2 14s cubic-bezier(.4,.2,.4,1) infinite both; }
+.ln-asha-bob { animation: ln-bob2 14s linear infinite both; }
+.ln-foot-a { animation: ln-fa 14s linear infinite both; }
+.ln-foot-b { animation: ln-fb 14s linear infinite both; }
+.ln-bubble { animation: ln-bub 14s ease infinite both; transform-box: fill-box; transform-origin: 50% 100%; }
+.ln-waves-in { animation: ln-wv 14s ease infinite both; }
+.ln-card-in { animation: ln-cd 14s ease infinite both; }
+@keyframes ln-walk2 { 0% { transform: translateX(-330px); opacity: 0; } 3% { opacity: 1; } 30% { transform: translateX(0); } 90% { transform: translateX(0); opacity: 1; } 97%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes ln-bob2 { 0.0% { transform: translateY(0px) } 1.88% { transform: translateY(-5px) } 3.75% { transform: translateY(0px) } 5.62% { transform: translateY(-5px) } 7.5% { transform: translateY(0px) } 9.38% { transform: translateY(-5px) } 11.25% { transform: translateY(0px) } 13.12% { transform: translateY(-5px) } 15.0% { transform: translateY(0px) } 16.88% { transform: translateY(-5px) } 18.75% { transform: translateY(0px) } 20.62% { transform: translateY(-5px) } 22.5% { transform: translateY(0px) } 24.38% { transform: translateY(-5px) } 26.25% { transform: translateY(0px) } 28.12% { transform: translateY(-5px) } 30.0% { transform: translateY(0px) } 100% { transform: translateY(0) } }
+@keyframes ln-fa { 0.0% { transform: translateX(6px) } 1.88% { transform: translateX(-6px) } 3.75% { transform: translateX(6px) } 5.62% { transform: translateX(-6px) } 7.5% { transform: translateX(6px) } 9.38% { transform: translateX(-6px) } 11.25% { transform: translateX(6px) } 13.12% { transform: translateX(-6px) } 15.0% { transform: translateX(6px) } 16.88% { transform: translateX(-6px) } 18.75% { transform: translateX(6px) } 20.62% { transform: translateX(-6px) } 22.5% { transform: translateX(6px) } 24.38% { transform: translateX(-6px) } 26.25% { transform: translateX(6px) } 28.12% { transform: translateX(-6px) } 30.0% { transform: translateX(0px) } 100% { transform: none } }
+@keyframes ln-fb { 0.0% { transform: translateX(-6px) } 1.88% { transform: translateX(6px) } 3.75% { transform: translateX(-6px) } 5.62% { transform: translateX(6px) } 7.5% { transform: translateX(-6px) } 9.38% { transform: translateX(6px) } 11.25% { transform: translateX(-6px) } 13.12% { transform: translateX(6px) } 15.0% { transform: translateX(-6px) } 16.88% { transform: translateX(6px) } 18.75% { transform: translateX(-6px) } 20.62% { transform: translateX(6px) } 22.5% { transform: translateX(-6px) } 24.38% { transform: translateX(6px) } 26.25% { transform: translateX(-6px) } 28.12% { transform: translateX(6px) } 30.0% { transform: translateX(0px) } 100% { transform: none } }
+@keyframes ln-bub { 0%, 31% { opacity: 0; transform: scale(.6); } 34% { opacity: 1; transform: scale(1); } 45% { opacity: 1; transform: scale(1); } 48%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes ln-wv { 0%, 47% { opacity: 0; } 50%, 88% { opacity: 1; } 93%, 100% { opacity: 0; } }
+@keyframes ln-cd { 0%, 58% { opacity: 0; transform: translateY(14px); } 63%, 88% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ln-asha, .ln-asha-bob, .ln-foot-a, .ln-foot-b, .ln-waves-in, .ln-card-in { animation: none; }
+  .ln-bubble { animation: none; opacity: 0; }
+}
