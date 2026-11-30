@@ -502,3 +502,16 @@
 .aa-help-list p { margin: 6px 4px 2px; font-size: .88rem; line-height: 1.4; }
 .aa-help-wa { display: block; text-align: center; text-decoration: none; background: #1f8a4c !important; }
 .aa-help-foot { margin: 8px 0 0; font-size: .75rem; color: #6b7a88; text-align: center; }
+
+/* Buttons and mic in the logo red (sindoor), same as the website's buttons */
+:root { --aa-cta: #ca2325; }
+.aa-btn:not([data-variant]):not(.aa-btn-sm) { background: var(--aa-cta); box-shadow: 0 6px 18px -8px rgba(202,35,37,.6); }
+.aa-mic-ring { background: var(--aa-cta); box-shadow: 0 6px 18px -8px rgba(202,35,37,.6); }
+.aa-mic { border-color: #e9c3bd; background: #fdf8f6; }
+.aa-mic:hover { border-color: var(--aa-cta); }
+.aa-mic[data-recording="true"] { border-color: var(--aa-cta); background: #fbeae7; }
+.aa-mic[data-recording="true"] .aa-mic-ring { animation-name: aa-pulse-red; }
+@keyframes aa-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(202,35,37,.4); }
+  50% { box-shadow: 0 0 0 14px rgba(202,35,37,0); }
+}
