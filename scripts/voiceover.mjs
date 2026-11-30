@@ -5,7 +5,7 @@
 //   PACE=0.95 node scripts/voiceover.mjs       # a touch slower
 //
 // Reads SARVAM_API_KEY from .env.local (never printed). Writes to voiceover/:
-//   01-welcome.wav … 12-tick.wav  one clip per beat (v2 training walkthrough)
+//   01-welcome.wav … 12c-close.wav  one clip per beat (v2 training walkthrough)
 //   preview.wav                  all clips on the video timeline, silence between
 //   subtitles.srt                the same words, timed, for burning into the video
 // Cost: about 2,000 characters ≈ ₹6 at ₹30 per 10,000 characters.
@@ -63,9 +63,15 @@ const BEATS = [
   { id: "11-referrals", start: 158, end: 176,
     sub: "Your referrals are listed here. Waiting means the health centre has not seen her yet. Red means a full day has passed: tap remind, and they get a WhatsApp message.",
     tts: "Your referrals are listed here. Waiting means the health centre has not seen her yet. Red means a full day has passed. Tap remind, and they get a WhatsApp message." },
-  { id: "12-tick", start: 176, end: 194,
-    sub: "When the health centre opens her referral, you see a tick. Stuck at any step? Tap Help, and message your facilitator. That is how a household visit is recorded: choose, speak, check, save. Speak, don’t write.",
-    tts: "When the health centre opens her referral, you see a tick. Stuck at any step? Tap Help, and message your facilitator. That is how a household visit is recorded. Choose, speak, check, save. Speak, don't write." },
+  { id: "12a-phc", start: 176, end: 190,
+    sub: "This is the health centre dashboard. The medical officer and the nurse at your Primary Health Centre see every visit from their ASHAs, and every referral that is waiting. In a pilot, only health centre staff can sign in.",
+    tts: "This is the health centre dashboard. The medical officer and the nurse at your Primary Health Centre see every visit from their आशा workers, and every referral that is waiting. In a pilot, only health centre staff can sign in." },
+  { id: "12b-tick", start: 190, end: 200,
+    sub: "When they open her referral, they mark it seen, and a tick appears on your phone. You know she has been seen.",
+    tts: "When they open her referral, they mark it seen, and a tick appears on your phone. You know she has been seen." },
+  { id: "12c-close", start: 200, end: 214,
+    sub: "Stuck at any step? Tap Help, and message your facilitator. That is how a household visit is recorded: choose, speak, check, save. Speak, don’t write.",
+    tts: "Stuck at any step? Tap Help, and message your facilitator. That is how a household visit is recorded. Choose, speak, check, save. Speak, don't write." },
 ];
 const TOTAL = BEATS[BEATS.length - 1].end;
 
