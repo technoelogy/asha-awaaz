@@ -24,7 +24,7 @@ Without Docker: `npm install && npm run dev`.
 
 ## Try the core flow (about 1 minute)
 
-1. Open **/visit** (or tap **Try the live demo** on the home page), then tap **गर्भवती महिला** (pregnant woman).
+1. Open **/visit** (or tap **Try the live demo** on the home page), then tap **Pregnant woman**.
 2. Under *Demo samples*, tap **Bhojpuri accent · HIGH-RISK**.
 3. Tap **समझें और जाँचें**. The structured record appears.
 4. See the red banner: severe headache + blurred vision → **refer to PHC**.
