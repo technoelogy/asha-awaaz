@@ -23,6 +23,7 @@ import {
   AGE_YEARS_MAX,
   GESTATIONAL_WEEK_MIN,
   GESTATIONAL_WEEK_MAX,
+  REMARKS_MAX,
 } from "../lib/schema";
 import {
   speak,
@@ -302,6 +303,29 @@ export default function VisitNoteConfirm({
       </p>
 
       <DangerSignsBlock note={note} onChange={onChange} />
+
+      {/* Her own observations: what fits no box. Word for word, and hers to edit. */}
+      <label className="aa-remarks">
+        <span className="aa-fl">
+          Your remarks · आपकी टिप्पणी <small>(optional)</small>
+        </span>
+        <textarea
+          rows={3}
+          maxLength={REMARKS_MAX}
+          placeholder="Anything else the health centre should know: home, family, travel, how she seemed…"
+          value={note.asha_remarks ?? ""}
+          onChange={(e) => {
+            const next: VisitNote = structuredClone(note);
+            next.asha_remarks = e.target.value.trim() ? e.target.value : null;
+            onChange(next);
+          }}
+        />
+        {(note.asha_remarks?.length ?? 0) > REMARKS_MAX - 100 && (
+          <small className="aa-remarks-count">
+            {REMARKS_MAX - (note.asha_remarks?.length ?? 0)} characters left
+          </small>
+        )}
+      </label>
 
       <p className="aa-note">
         What you did not say stays blank. Nothing is guessed.

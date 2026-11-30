@@ -43,6 +43,7 @@ import {
   ADOLESCENT_DANGER_SIGNS,
   DANGER_SIGN_VALUES,
   GESTATIONAL_WEEK_MIN,
+  REMARKS_MAX,
   GESTATIONAL_WEEK_MAX,
   AGE_YEARS_MIN,
   AGE_YEARS_MAX,
@@ -139,6 +140,22 @@ function hasEvidence(sign: string, verbatim: string): boolean {
   return re ? re.test(verbatim) : true;
 }
 
+// Remarks must be copied, not written. Each part (split on "…") has to appear
+// in the transcript, ignoring case, punctuation and spacing. One invented
+// part and the whole remark is dropped: a blank she can fill beats words
+// she never said.
+const squash = (t: string) =>
+  t.toLowerCase().normalize("NFC").replace(/[\p{P}\p{S}\s]+/gu, " ").trim();
+export function verbatimRemarks(value: unknown, verbatim: string): string | null {
+  const text = asString(value);
+  if (!text) return null;
+  const hay = ` ${squash(verbatim)} `;
+  const parts = text.split(/…|\.\.\./).map(squash).filter(Boolean);
+  if (!parts.length) return null;
+  if (!parts.every((p) => hay.includes(` ${p} `))) return null;
+  return text.slice(0, REMARKS_MAX);
+}
+
 export function enforceGuardrails(
   raw: RawModelOutput,
   cohort: Cohort,
@@ -185,6 +202,9 @@ export function enforceGuardrails(
 
   // --- transcript ----------------------------------------------------------
   note.transcript.language_detected = asString(transcript.language_detected);
+
+  // --- her remarks: kept only if every part is really in her words -------
+  note.asha_remarks = verbatimRemarks(raw.asha_remarks, verbatim);
 
   if (cohort === "pregnant") {
     const assessment = nested(raw, "assessment");

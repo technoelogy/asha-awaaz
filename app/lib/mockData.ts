@@ -108,8 +108,9 @@ export const MOCK_SAMPLES: MockSample[] = [
     cohort: "pregnant",
     language: "hi",
     transcript:
-      "Naam... Phoolmati ha, umar chaubis baras. Garbh ke chhabbis hafta. BP high raha, upar wala number bahut zyada. Sir mein tej dard ha aur aankh dhundhla lagela. Iron goli naikhe le rahali.",
+      "Naam... Phoolmati ha, umar chaubis baras. Garbh ke chhabbis hafta. BP high raha, upar wala number bahut zyada. Sir mein tej dard ha aur aankh dhundhla lagela. Iron goli naikhe le rahali. Ghar road se door ha, PHC jaane ke liye gaadi nahi milti.",
     rawModelOutput: {
+      asha_remarks: "Ghar road se door ha, PHC jaane ke liye gaadi nahi milti.",
       beneficiary: {
         name: "Phoolmati",
         age: { value: 24, unit: "years" },

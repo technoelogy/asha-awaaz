@@ -155,6 +155,22 @@ export const GUARD_CASES: EvalCase[] = [
     },
     uncertain: ["name", "age", "gestational_week", "bp_status", "iron_compliance"],
   },
+  {
+    id: "G13-remarks-kept",
+    why: "Her own observation fits no field; it must reach the PHC word for word",
+    cohort: "pregnant",
+    transcript: "Phoolmati, 24 saal, 26 hafte. Sir mein dard hai. Pati PHC jaane nahi dete, ghar road se 4 km door hai.",
+    raw: { asha_remarks: "Pati PHC jaane nahi dete … ghar road se 4 km door hai" },
+    expect: { asha_remarks: "Pati PHC jaane nahi dete … ghar road se 4 km door hai" },
+  },
+  {
+    id: "G14-remarks-invented",
+    why: "AI wrote a remark she never said (a summary); the whole remark is dropped",
+    cohort: "pregnant",
+    transcript: "Phoolmati, 24 saal, 26 hafte. Sir mein dard hai.",
+    raw: { asha_remarks: "Family seems unsupportive of the pregnancy" },
+    expect: { asha_remarks: null },
+  },
 ];
 
 // Live cases: real model, real validator, via the deployed API.

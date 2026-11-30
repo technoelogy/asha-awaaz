@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import MicCapture from "./components/MicCapture";
 import VisitNoteConfirm from "./components/VisitNoteConfirm";
 import CohortPicker from "./components/CohortPicker";
+import HelpButton from "./components/HelpButton";
 import ProgressStrip from "./components/ProgressStrip";
 import ReferralStatus from "./components/ReferralStatus";
 import { VisitNote, VisitLanguage, Cohort } from "./lib/schema";
@@ -125,6 +126,9 @@ export default function AshaAwaazApp() {
             <div className="aa-tagline">Speak, don’t write · बोलिए, लिखना नहीं</div>
           </div>
           <div className="aa-row">
+            <HelpButton
+              step={stage === "picker" ? 0 : stage === "capture" ? 1 : stage === "saved" ? 3 : 2}
+            />
             <span className="aa-chip" data-mode={mode}>
               <span className="aa-dot" />
               {mode === "mock" ? "Demo" : "Live"}

@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-11-30T04:52:23.477Z",
+  "run_at": "2026-11-30T05:37:21.355Z",
   "mode": "guards",
   "base_url": null,
-  "passed": 29,
-  "total": 29,
+  "passed": 31,
+  "total": 31,
   "rows": [
     {
       "id": "G2-followup-inferred",
@@ -23,7 +23,7 @@
       "id": "G6-iron-negation-flip",
       "why": "Noise dropped meaning: 'goli nahi le rahi' saved as taking",
       "pass": true,
-      "ms": 1,
+      "ms": 0,
       "misses": []
     },
     {
@@ -37,7 +37,7 @@
       "id": "G8-goli-misheard",
       "why": "Engine wrote गली for goli; the negation still sits next to आयरन",
       "pass": true,
-      "ms": 0,
+      "ms": 1,
       "misses": []
     },
     {
@@ -72,7 +72,7 @@
       "id": "G11-nutrition-inferred",
       "why": "AI called her 'thin' from pallor; nutrition was never discussed",
       "pass": true,
-      "ms": 2,
+      "ms": 0,
       "misses": []
     },
     {
@@ -106,6 +106,20 @@
     {
       "id": "G7-nothing-captured",
       "why": "Reel noise / garbage: model returns nothing. Nothing may be invented",
+      "pass": true,
+      "ms": 0,
+      "misses": []
+    },
+    {
+      "id": "G13-remarks-kept",
+      "why": "Her own observation fits no field; it must reach the PHC word for word",
+      "pass": true,
+      "ms": 1,
+      "misses": []
+    },
+    {
+      "id": "G14-remarks-invented",
+      "why": "AI wrote a remark she never said (a summary); the whole remark is dropped",
       "pass": true,
       "ms": 0,
       "misses": []

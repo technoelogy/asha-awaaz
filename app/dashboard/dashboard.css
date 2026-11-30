@@ -193,3 +193,5 @@
 .phc-wait { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .phc-age { font-size: 0.78rem; color: #a15c0b; white-space: nowrap; }
 .phc-age[data-overdue="true"] { color: #ca2325; font-weight: 700; }
+.phc-remarks { max-width: 220px; }
+.phc-remarks span:not(.phc-muted) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .8rem; line-height: 1.3; }

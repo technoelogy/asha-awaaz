@@ -39,6 +39,28 @@ const SOURCE_HINT: Record<string, string> = {
   mock: "Demo mode · pick a sample below",
 };
 
+const GUIDE: Record<Cohort, string[]> = {
+  pregnant: [
+    "Name",
+    "Age",
+    "Week of pregnancy",
+    "BP",
+    "Iron tablets",
+    "Danger signs: headache, blurred vision, swelling, bleeding, baby moving less",
+    "Anything else you noticed",
+  ],
+  adolescent: [
+    "Name",
+    "Age",
+    "School",
+    "Periods, pad or cloth",
+    "Blue iron tablet",
+    "Deworming tablet",
+    "Weakness, pallor, heavy bleeding",
+    "Anything else you noticed",
+  ],
+};
+
 export default function MicCapture({
   cohort,
   demoFirst = false,
@@ -147,8 +169,8 @@ export default function MicCapture({
     <div className="aa-samples" data-first={demoFirst}>
       <div className="aa-samples-head">
         {demoFirst
-          ? "Tap a sample to try"
-          : "Demo samples"}
+          ? "Tap a sample to try (made-up visits, for trying the app)"
+          : "Demo samples · made-up visits, not for real use"}
       </div>
       {samples.map((s) => (
         <button
@@ -169,6 +191,16 @@ export default function MicCapture({
     <div className="aa-card">
       <h1 className="aa-h1">Log the visit</h1>
       <p className="aa-sub">Just speak. You can also type below. · बस बोलिए।</p>
+
+      {/* Speaking guide: her script when the mic works, her template when it doesn't. */}
+      <div className="aa-guide" aria-label="What to say">
+        <div className="aa-guide-head">Say these, in any order:</div>
+        <ol className="aa-guide-list">
+          {GUIDE[cohort].map((g) => (
+            <li key={g}>{g}</li>
+          ))}
+        </ol>
+      </div>
 
       {demoFirst && samplesBlock}
 

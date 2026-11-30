@@ -13,7 +13,8 @@ ABSOLUTE RULES:
 1. Transcribe and structure only. NEVER invent, infer, or guess a value. If she did not clearly say something, that field is null. A danger sign does NOT imply follow_up: set follow_up.needed only if she talks about a follow-up or next visit.
 2. Preserve code-switching exactly as spoken in the transcript. Do not "correct" Hinglish into pure Hindi or pure English.
 3. Expect accent variation (a Bhojpuri speaker using Hindi words is normal, not an error) and background noise (baby, traffic, livestock). If noise makes ONE field unclear, mark only that field "unclear" — do not discard the rest.
-4. Never silently resolve an ambiguous value. Mark it "unclear" so she can be asked about only that field.`;
+4. Never silently resolve an ambiguous value. Mark it "unclear" so she can be asked about only that field.
+REMARKS: "asha_remarks" is for anything she said that fits none of the fields above: the home, the family, distance or transport, money, how the woman seemed, anything she wants the health centre to know. Copy those words EXACTLY as they appear in the transcript, in the same language, joining separate parts with " … ". Do not summarise, translate, correct, or add a single word. Never turn a remark into a danger sign or a field value. If there is nothing left over, use null.`;
 
 const PREGNANT_PROMPT = `${COMMON_RULES}
 5. BP: only use normal / high / low / not_measured, and only when she clearly indicates it. If she states a reading like "140 par 90", keep it verbatim in bp_reading AND set bp_status if she named it; otherwise leave bp_status null.
@@ -41,6 +42,7 @@ Return ONLY a JSON object (no prose, no markdown fence) with this exact shape:
     "reduced_fetal_movement": "present" | "absent" | "unclear"
   },
   "follow_up": { "needed": boolean | null, "reason": string | null, "by_date": string | null },
+  "asha_remarks": string | null,
   "transcript": { "language_detected": string | null },
   "field_confidence": {
     "name": "high"|"medium"|"low"|"unclear",
@@ -87,6 +89,7 @@ Return ONLY a JSON object (no prose, no markdown fence) with this exact shape:
     "heavy_bleeding": "present" | "absent" | "unclear"
   },
   "follow_up": { "needed": boolean | null, "reason": string | null, "by_date": string | null },
+  "asha_remarks": string | null,
   "transcript": { "language_detected": string | null },
   "field_confidence": {
     "name": "high"|"medium"|"low"|"unclear",

@@ -34,6 +34,7 @@ interface VisitRow {
     danger_signs?: Record<string, string>;
     adolescent_danger_signs?: Record<string, string>;
     referral?: { acknowledged_at?: string };
+    asha_remarks?: string | null;
   } | null;
 }
 
@@ -245,6 +246,7 @@ export default function DashboardPage() {
                   <th>Detail</th>
                   <th>Iron / IFA</th>
                   <th>Follow-up</th>
+                  <th>ASHA remarks</th>
                   <th>Logged</th>
                 </tr>
               </thead>
@@ -336,6 +338,13 @@ export default function DashboardPage() {
                           <span className="phc-pill" data-tone="info">Due</span>
                         ) : (
                           <span className="phc-muted">No</span>
+                        )}
+                      </td>
+                      <td className="phc-remarks" title={r.record?.asha_remarks ?? undefined}>
+                        {r.record?.asha_remarks ? (
+                          <span>💬 {r.record.asha_remarks}</span>
+                        ) : (
+                          <span className="phc-muted">—</span>
                         )}
                       </td>
                       <td className="phc-muted">{fmtDate(r.created_at)}</td>

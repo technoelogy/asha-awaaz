@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 type Rec = {
   cohort?: string;
+  asha_remarks?: string | null;
   visit_id?: string;
   created_at?: string;
   language?: string;
@@ -78,6 +79,7 @@ export async function GET() {
     "Referral seen by PHC",
     "Follow-up needed",
     "Not stated / unclear fields",
+    "ASHA remarks",
     "Captured by",
   ];
 
@@ -103,6 +105,7 @@ export async function GET() {
       referred ? (seen ? new Date(seen).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "Pending") : "N/A",
       yn(r.follow_up?.needed),
       (r.uncertain_fields ?? []).join("; ") || "None",
+      r.asha_remarks ?? "",
       `ASHA Awaaz (${r.source ?? "voice"}, ${r.language ?? "hi"})`,
     ]
       .map(cell)

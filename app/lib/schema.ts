@@ -131,6 +131,11 @@ export interface VisitNote {
     by_date: string | null; // ISO-8601 date | null
   };
 
+  // Her own observations that fit no field (home, family, access, how the
+  // woman seemed). Word for word from her note, or typed by her on the check
+  // screen. Never read by code as a clinical value. Up to REMARKS_MAX chars.
+  asha_remarks: string | null;
+
   transcript: {
     verbatim: string; // raw Wispr transcript, code-switch preserved as spoken
     language_detected: string | null;
@@ -157,6 +162,9 @@ export interface VisitNote {
 // Plausibility bounds — used by the validator to reject out-of-range numbers
 // (they become null + uncertain, never a silent guess).
 export const GESTATIONAL_WEEK_MIN = 1;
+// Generous: a 29 s voice note is about 400-500 characters in all, so a spoken
+// remark never hits this. Typed remarks get room for a full paragraph.
+export const REMARKS_MAX = 1000;
 export const GESTATIONAL_WEEK_MAX = 45;
 export const AGE_YEARS_MIN = 10;
 export const AGE_YEARS_MAX = 60; // maternal-health beneficiary band
@@ -354,6 +362,7 @@ export function emptyVisitNote(
     },
     adolescent_danger_signs: emptyAdolescentDanger(),
     follow_up: { needed: null, reason: null, by_date: null },
+    asha_remarks: null,
     transcript: { verbatim, language_detected: null },
     field_confidence,
     uncertain_fields: [],
