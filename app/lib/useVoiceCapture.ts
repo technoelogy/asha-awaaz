@@ -104,6 +104,9 @@ export function useVoiceCapture(
   const chunksRef = useRef<BlobPart[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const audioUrlRef = useRef<string | null>(null);
+  // True once stop()/cancel() has been asked for — stops onerror from
+  // restarting a recognizer she actually meant to end.
+  const stoppingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startedAtRef = useRef(0);
   // Refs read from the timer callback (never during render).
@@ -171,6 +174,7 @@ export function useVoiceCapture(
     finalTextRef.current = "";
     interimTextRef.current = "";
     chunksRef.current = [];
+    stoppingRef.current = false;
 
     try {
       if (source === "browser") {
@@ -189,7 +193,34 @@ export function useVoiceCapture(
           }
           interimTextRef.current = interim;
         };
-        rec.onerror = (e) => setError(e.error || "speech_error");
+        rec.onerror = (e) => {
+          const code = e.error;
+          // Chrome can silently end recognition after a short pause —
+          // a breath, thinking about what to say next, checking the baby —
+          // even with continuous:true. Left alone, the mic icon keeps
+          // showing "Listening…" while Chrome has actually stopped
+          // hearing her. Restart it transparently so a pause never drops
+          // the rest of what she says, instead of surfacing Chrome's
+          // internal error code as if something broke.
+          if (!stoppingRef.current && (code === "no-speech" || code === "aborted")) {
+            try {
+              rec.start();
+            } catch {
+              /* already starting/stopping — next tick will settle it */
+            }
+            return;
+          }
+          setStatus("error");
+          setError(
+            code === "not-allowed" || code === "service-not-allowed"
+              ? "माइक की अनुमति नहीं मिली।"
+              : code === "audio-capture"
+                ? "माइक नहीं मिला।"
+                : code === "network"
+                  ? "नेटवर्क की समस्या — दोबारा कोशिश करें।"
+                  : "आवाज़ नहीं समझ पाई — दोबारा बोलिए।",
+          );
+        };
         recognitionRef.current = rec;
         rec.start();
       } else if (source === "wispr" || source === "sarvam") {
@@ -222,6 +253,7 @@ export function useVoiceCapture(
   }, [source, startTimer, stopTimer, releaseStream]);
 
   const stop = useCallback(async (): Promise<string> => {
+    stoppingRef.current = true;
     stopTimer();
     setStatus("transcribing");
     try {
@@ -289,6 +321,7 @@ export function useVoiceCapture(
   }, [stop]);
 
   const cancel = useCallback(() => {
+    stoppingRef.current = true;
     stopTimer();
     recognitionRef.current?.abort();
     recognitionRef.current = null;
