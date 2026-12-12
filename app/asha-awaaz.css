@@ -145,6 +145,7 @@
   background: var(--aa-surface); color: var(--aa-muted); border: 0; cursor: pointer;
 }
 .aa-seg button[aria-pressed="true"] { background: var(--aa-brand); color: #fff; }
+.aa-seg button:disabled { cursor: not-allowed; opacity: 0.45; }
 
 .aa-samples { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--aa-line); }
 .aa-samples-head { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--aa-muted); margin-bottom: 8px; }

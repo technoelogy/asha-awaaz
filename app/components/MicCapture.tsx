@@ -231,10 +231,27 @@ export default function MicCapture({
         </span>
       </button>
 
-      {/* Engine toggle intentionally not shown: Sarvam is the only engine for
-          tomorrow's demo. Nothing to tap, nothing to switch mid-demo. Chrome
-          stays in code as a silent fallback (see useVoiceCapture) but is not
-          offered as a choice. */}
+      {/* Sarvam is the only working engine for tomorrow — shown active, not
+          a real toggle. Chrome is replaced by a disabled "Wispr Flow" chip:
+          honest acknowledgment of the hackathon's own sponsor tech, visibly
+          inert so nobody can tap it expecting it to work (Wispr API access
+          was confirmed not provided — see finale tracker §8). Chrome itself
+          stays in code as a silent fallback only, never shown as a choice. */}
+      <div className="aa-row aa-engine">
+        <span className="aa-field-label" style={{ margin: 0 }}>Voice engine</span>
+        <div className="aa-seg" role="group" aria-label="speech engine">
+          <button type="button" aria-pressed="true" tabIndex={-1} style={{ cursor: "default" }}>
+            Sarvam
+          </button>
+          <button
+            type="button"
+            disabled
+            title="Wispr Flow API access wasn't provided for this hackathon"
+          >
+            Wispr Flow
+          </button>
+        </div>
+      </div>
 
       {voice.error && <p className="aa-error">{voice.error}</p>}
 
