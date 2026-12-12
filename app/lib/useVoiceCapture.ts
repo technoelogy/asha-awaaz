@@ -165,7 +165,13 @@ export function useVoiceCapture(
       stopTimer();
       recognitionRef.current?.abort();
       releaseStream();
-      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+      // Do NOT revoke audioUrlRef.current here. This hook's owning component
+      // (the Speak screen) unmounts as soon as structuring succeeds and the
+      // app moves to Check — but the clip's object URL has just been handed
+      // up to the app for playback there. Revoking it on this unmount killed
+      // every "Play my voice" before it ever reached the Check screen.
+      // The app (AshaAwaazApp) now owns revocation once it's actually done
+      // with the clip (reset / new visit).
     };
   }, [stopTimer, releaseStream]);
 

@@ -109,6 +109,10 @@ export default function AshaAwaazApp() {
   function reset() {
     stopSpeaking();
     setNote(null);
+    // This app now owns the clip's object URL (see useVoiceCapture) — free it
+    // here, the moment we're actually done with it, instead of on an
+    // unrelated component's unmount.
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
     setAudioUrl(null);
     setError(null);
     setStage("capture");
@@ -118,6 +122,7 @@ export default function AshaAwaazApp() {
   function startNew() {
     stopSpeaking();
     setNote(null);
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
     setAudioUrl(null);
     setError(null);
     setStage("picker");
