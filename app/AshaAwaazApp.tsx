@@ -195,13 +195,24 @@ export default function AshaAwaazApp() {
         )}
 
         {stage === "confirm" && note && (
-          <VisitNoteConfirm
-            note={note}
-            audioUrl={audioUrl}
-            onChange={setNote}
-            onConfirm={handleConfirm}
-            onRestart={reset}
-          />
+          <>
+            <button
+              type="button"
+              className="aa-btn aa-btn-sm"
+              data-variant="ghost"
+              style={{ alignSelf: "flex-start", marginBottom: 4 }}
+              onClick={startNew}
+            >
+              ← Change who
+            </button>
+            <VisitNoteConfirm
+              note={note}
+              audioUrl={audioUrl}
+              onChange={setNote}
+              onConfirm={handleConfirm}
+              onRestart={reset}
+            />
+          </>
         )}
 
         {stage === "saved" && note && (
