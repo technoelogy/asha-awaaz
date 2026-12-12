@@ -232,18 +232,6 @@ export default function VisitNoteConfirm({
           )}
         </div>
       </div>
-      {audioUrl && (
-        <button
-          type="button"
-          className="aa-btn aa-btn-sm"
-          data-variant="ghost"
-          style={{ alignSelf: "flex-start", marginTop: -4 }}
-          onClick={onRestart}
-          aria-label="Not right? Record the visit again"
-        >
-          🎙 Not right? Speak again
-        </button>
-      )}
       <p className="aa-sub">
         <span className="aa-cohort-tag" data-cohort={note.cohort}>
           {note.cohort === "adolescent" ? "Adolescent (10–19)" : "Pregnant (ANC)"}

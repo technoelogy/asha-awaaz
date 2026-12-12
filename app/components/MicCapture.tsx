@@ -85,9 +85,8 @@ export default function MicCapture({
       setSampleId(undefined);
     }
   });
-  const [sarvamReady, setSarvamReady] = useState(false);
-
-  // Offer the Sarvam engine only when the server has a key for it.
+  // Switch to Sarvam as soon as the server confirms it has a key for it.
+  // No toggle is shown — Sarvam is the only engine offered for the demo.
   useEffect(() => {
     let active = true;
     fetch("/api/status", { cache: "no-store" })
@@ -95,10 +94,6 @@ export default function MicCapture({
       .then((d: { speech?: { sarvam?: boolean } }) => {
         if (!active) return;
         const ready = !!d.speech?.sarvam;
-        setSarvamReady(ready);
-        // Default to Sarvam whenever it's configured — more reliable than
-        // Chrome's built-in recognizer. Chrome stays one tap away as a
-        // manual backup via the Voice engine toggle below.
         if (ready) voice.setSource("sarvam");
       })
       .catch(() => {});
@@ -236,29 +231,10 @@ export default function MicCapture({
         </span>
       </button>
 
-      {sarvamReady && (
-        <div className="aa-row aa-engine">
-          <span className="aa-field-label" style={{ margin: 0 }}>Voice engine</span>
-          <div className="aa-seg" role="group" aria-label="speech engine">
-            <button
-              type="button"
-              aria-pressed={voice.source === "browser"}
-              disabled={recording || transcribing}
-              onClick={() => voice.setSource("browser")}
-            >
-              Chrome
-            </button>
-            <button
-              type="button"
-              aria-pressed={voice.source === "sarvam"}
-              disabled={recording || transcribing}
-              onClick={() => voice.setSource("sarvam")}
-            >
-              Sarvam
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Engine toggle intentionally not shown: Sarvam is the only engine for
+          tomorrow's demo. Nothing to tap, nothing to switch mid-demo. Chrome
+          stays in code as a silent fallback (see useVoiceCapture) but is not
+          offered as a choice. */}
 
       {voice.error && <p className="aa-error">{voice.error}</p>}
 
