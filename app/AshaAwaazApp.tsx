@@ -22,6 +22,7 @@ export default function AshaAwaazApp() {
   const [stage, setStage] = useState<Stage>("picker");
   const [cohort, setCohort] = useState<Cohort>("pregnant");
   const [note, setNote] = useState<VisitNote | null>(null);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [mode, setMode] = useState<"mock" | "live">("mock");
   const [error, setError] = useState<string | null>(null);
   const [online, setOnline] = useState(true);
@@ -72,13 +73,18 @@ export default function AshaAwaazApp() {
     transcript: string;
     language: VisitLanguage;
     mockSampleId?: string;
+    audioUrl?: string;
   }) {
     setError(null);
     setStage("structuring");
+    // audioUrl is a client-only blob: URL — strip it before sending the rest
+    // of args to the structuring API, which has no use for it.
+    const { audioUrl: clipUrl, ...structureArgs } = args;
     try {
-      const { visitNote, mode } = await structureTranscript({ ...args, cohort });
+      const { visitNote, mode } = await structureTranscript({ ...structureArgs, cohort });
       setNote(visitNote);
       setMode(mode);
+      setAudioUrl(clipUrl ?? null);
       setStage("confirm");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong");
@@ -103,6 +109,7 @@ export default function AshaAwaazApp() {
   function reset() {
     stopSpeaking();
     setNote(null);
+    setAudioUrl(null);
     setError(null);
     setStage("capture");
   }
@@ -111,6 +118,7 @@ export default function AshaAwaazApp() {
   function startNew() {
     stopSpeaking();
     setNote(null);
+    setAudioUrl(null);
     setError(null);
     setStage("picker");
   }
@@ -189,6 +197,7 @@ export default function AshaAwaazApp() {
         {stage === "confirm" && note && (
           <VisitNoteConfirm
             note={note}
+            audioUrl={audioUrl}
             onChange={setNote}
             onConfirm={handleConfirm}
             onRestart={reset}

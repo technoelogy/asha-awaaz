@@ -7,7 +7,7 @@
 // Cohort-aware: the field list and the danger block follow note.cohort.
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import ContinuityCheck from "./ContinuityCheck";
 import {
   VisitNote,
@@ -37,6 +37,9 @@ import {
 
 interface Props {
   note: VisitNote;
+  // Her own recorded clip, if this visit used the Sarvam engine (Chrome's
+  // built-in speech-to-text never gives us the raw audio — see useVoiceCapture).
+  audioUrl?: string | null;
   onChange: (note: VisitNote) => void;
   onConfirm: () => void;
   onRestart: () => void;
@@ -163,6 +166,7 @@ function writeField(n: VisitNote, field: FieldName, value: string): boolean {
 
 export default function VisitNoteConfirm({
   note,
+  audioUrl,
   onChange,
   onConfirm,
   onRestart,
@@ -172,6 +176,7 @@ export default function VisitNoteConfirm({
     () => new Set(note.uncertain_fields),
     [note.uncertain_fields],
   );
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   // Field the ASHA tapped to correct (e.g. a misheard name).
   const [editing, setEditing] = useState<FieldName | null>(null);
@@ -197,18 +202,46 @@ export default function VisitNoteConfirm({
     <div className="aa-card aa-confirm">
       <div className="aa-row" style={{ justifyContent: "space-between" }}>
         <h1 className="aa-h1">Check: is this right?</h1>
-        {speechSupported() && (
-          <button
-            type="button"
-            className="aa-btn aa-btn-sm"
-            data-variant="ghost"
-            onClick={() => speak(readBackSentence(note))}
-            aria-label="Read the note aloud in Hindi"
-          >
-            🔊 Listen
-          </button>
-        )}
+        <div className="aa-row" style={{ gap: 8 }}>
+          {audioUrl && (
+            <>
+              <audio ref={audioRef} src={audioUrl} preload="none" />
+              <button
+                type="button"
+                className="aa-btn aa-btn-sm"
+                data-variant="ghost"
+                onClick={() => audioRef.current?.play()}
+                aria-label="Play back what she actually said, in her own voice"
+              >
+                ▶ Play my voice
+              </button>
+            </>
+          )}
+          {speechSupported() && (
+            <button
+              type="button"
+              className="aa-btn aa-btn-sm"
+              data-variant="ghost"
+              onClick={() => speak(readBackSentence(note))}
+              aria-label="Read the note aloud in Hindi"
+            >
+              🔊 Listen
+            </button>
+          )}
+        </div>
       </div>
+      {audioUrl && (
+        <button
+          type="button"
+          className="aa-btn aa-btn-sm"
+          data-variant="ghost"
+          style={{ alignSelf: "flex-start", marginTop: -4 }}
+          onClick={onRestart}
+          aria-label="Not right? Record the visit again"
+        >
+          🎙 Not right? Speak again
+        </button>
+      )}
       <p className="aa-sub">
         <span className="aa-cohort-tag" data-cohort={note.cohort}>
           {note.cohort === "adolescent" ? "Adolescent (10–19)" : "Pregnant (ANC)"}

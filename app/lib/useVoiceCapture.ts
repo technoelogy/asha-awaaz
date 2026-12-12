@@ -74,6 +74,10 @@ export interface VoiceCapture {
   status: CaptureStatus;
   elapsedMs: number;
   error: string | null;
+  // A playable URL for her own last recording. Only "sarvam"/"wispr" actually
+  // record audio — "browser" (Chrome's built-in speech-to-text) never exposes
+  // the raw sound to us, only transcribed text, so this stays null there.
+  audioUrl: string | null;
   start: () => Promise<void>;
   stop: () => Promise<string>; // resolves with the transcript
   cancel: () => void;
@@ -90,6 +94,7 @@ export function useVoiceCapture(
   const [status, setStatus] = useState<CaptureStatus>("idle");
   const [elapsedMs, setElapsedMs] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
   // refs for the active capture session
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
@@ -98,6 +103,7 @@ export function useVoiceCapture(
   const mediaRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startedAtRef = useRef(0);
   // Refs read from the timer callback (never during render).
@@ -141,12 +147,22 @@ export function useVoiceCapture(
     streamRef.current = null;
   }, []);
 
+  // Swap in a new playable URL for the last recording, freeing the old one
+  // (object URLs are never garbage-collected on their own — each holds its
+  // blob in memory until revoked).
+  const setAudio = useCallback((url: string | null) => {
+    if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+    audioUrlRef.current = url;
+    setAudioUrl(url);
+  }, []);
+
   useEffect(() => {
     // cleanup on unmount
     return () => {
       stopTimer();
       recognitionRef.current?.abort();
       releaseStream();
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
     };
   }, [stopTimer, releaseStream]);
 
@@ -237,6 +253,10 @@ export function useVoiceCapture(
         });
         releaseStream();
         mediaRef.current = null;
+        // Keep the real clip playable regardless of what the transcription
+        // call does next — she may want to hear it even if transcribing
+        // fails, and a corrected transcript shouldn't lose her own words.
+        if (blob.size > 0) setAudio(URL.createObjectURL(blob));
         const res = await fetch("/api/transcribe", {
           method: "POST",
           headers: {
@@ -262,7 +282,7 @@ export function useVoiceCapture(
       releaseStream();
       throw e;
     }
-  }, [source, language, stopTimer, releaseStream]);
+  }, [source, language, stopTimer, releaseStream, setAudio]);
 
   useEffect(() => {
     stopRef.current = stop;
@@ -279,5 +299,5 @@ export function useVoiceCapture(
     setElapsedMs(0);
   }, [stopTimer, releaseStream]);
 
-  return { source, setSource, status, elapsedMs, error, start, stop, cancel };
+  return { source, setSource, status, elapsedMs, error, audioUrl, start, stop, cancel };
 }

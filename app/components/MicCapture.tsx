@@ -23,6 +23,7 @@ interface Props {
     transcript: string;
     language: VisitLanguage;
     mockSampleId?: string;
+    audioUrl?: string;
   }) => void;
   busy: boolean;
 }
@@ -154,7 +155,14 @@ export default function MicCapture({
       }
     }
     setInputError(null);
-    onStructure({ transcript: text, language, mockSampleId: sampleId });
+    // A demo sample has no real clip behind it, even if a live recording
+    // happened earlier in this same session — never attach stale audio.
+    onStructure({
+      transcript: text,
+      language,
+      mockSampleId: sampleId,
+      audioUrl: sampleId ? undefined : (voice.audioUrl ?? undefined),
+    });
   }
 
   const canStructure = transcript.trim().length > 0 && !busy && !transcribing;
