@@ -28,6 +28,7 @@ export default function AshaAwaazApp() {
   const [online, setOnline] = useState(true);
   const [pending, setPending] = useState(0);
   const [keyNotSet, setKeyNotSet] = useState(false);
+  const [speakingNote, setSpeakingNote] = useState(false);
 
   // Which services are configured. Without an AI key the app still runs on
   // built-in demo samples, and says so instead of failing.
@@ -238,9 +239,23 @@ export default function AshaAwaazApp() {
               type="button"
               className="aa-btn"
               data-variant="ghost"
-              onClick={() => speak(readBackSentence(note))}
+              onClick={() =>
+                speak(readBackSentence(note), {
+                  onStart: () => setSpeakingNote(true),
+                  onEnd: () => setSpeakingNote(false),
+                })
+              }
             >
-              🔊 Listen again
+              {speakingNote ? (
+                <span className="aa-wave" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              ) : (
+                "🔊"
+              )}{" "}
+              Listen again
             </button>
             <button type="button" className="aa-btn" onClick={startNew}>
               + New visit

@@ -80,32 +80,55 @@ function pickHindiVoice(): SpeechSynthesisVoice | null {
   );
 }
 
-function fireSpeak(text: string): void {
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(ttsSafe(text));
-  const voice = pickHindiVoice();
-  // TEMP debug: confirms at the moment of speaking which voice actually
-  // fired, and how many Hindi voices were known about at that moment, so
-  // a reported "still male" can be checked against real data. Remove once
-  // the voice choice is confirmed fixed across a hard refresh.
-  console.log(
-    "[ASHA voice] speaking with:",
-    voice?.name,
-    voice?.lang,
-    "| voices known:",
-    cachedVoices.length,
+export type SpeakCallbacks = { onStart?: () => void; onEnd?: () => void };
+
+function fireSpeak(text: string, cb?: SpeakCallbacks): void {
+  // Chrome has a known bug where speak() called in the same tick right after
+  // cancel() can be silently dropped — no error, no sound, utterance just
+  // never starts. Only cancel when something is actually in progress, and
+  // fire the new utterance a tick later so Chrome's internal queue has time
+  // to clear first.
+  const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+  if (wasBusy) window.speechSynthesis.cancel();
+  setTimeout(
+    () => {
+      const u = new SpeechSynthesisUtterance(ttsSafe(text));
+      const voice = pickHindiVoice();
+      // TEMP debug: confirms at the moment of speaking which voice actually
+      // fired, and how many Hindi voices were known about at that moment, so
+      // a reported "still male" (or "nothing audible") can be checked against
+      // real data. Remove once the voice choice is confirmed fixed.
+      console.log(
+        "[ASHA voice] speaking with:",
+        voice?.name,
+        voice?.lang,
+        "| voices known:",
+        cachedVoices.length,
+      );
+      if (voice) u.voice = voice;
+      u.lang = "hi-IN";
+      u.rate = 0.95;
+      u.onstart = () => cb?.onStart?.();
+      u.onend = () => cb?.onEnd?.();
+      u.onerror = (e) => {
+        console.error("[ASHA voice] speechSynthesis error:", e.error);
+        cb?.onEnd?.();
+      };
+      window.speechSynthesis.speak(u);
+    },
+    wasBusy ? 50 : 0,
   );
-  if (voice) u.voice = voice;
-  u.lang = "hi-IN";
-  u.rate = 0.95;
-  window.speechSynthesis.speak(u);
 }
 
-export function speak(text: string): void {
+// cb, when given, fires onStart the instant audio actually begins and onEnd
+// when it stops (success, error, or interruption) — lets a caller show a
+// "she's speaking now" indicator instead of a silent button tap that gives
+// no sign anything happened.
+export function speak(text: string, cb?: SpeakCallbacks): void {
   if (!speechSupported() || !text) return;
   ensureVoicesLoading();
   if (cachedVoices.length > 0) {
-    fireSpeak(text);
+    fireSpeak(text, cb);
     return;
   }
   // Voices not loaded yet — wait for them (or give up after 600ms, so a
@@ -116,7 +139,7 @@ export function speak(text: string): void {
     if (fired) return;
     fired = true;
     cachedVoices = window.speechSynthesis.getVoices();
-    fireSpeak(text);
+    fireSpeak(text, cb);
   };
   window.speechSynthesis.addEventListener("voiceschanged", onReady, { once: true });
   setTimeout(onReady, 600);
