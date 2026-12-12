@@ -380,6 +380,11 @@
 .aa-danger-row { padding: 6px 0; }
 .aa-danger-name { font-size: 0.86rem; }
 
+/* Room for the sticky action bar below, so it never overlaps the last
+   unclear-field buttons (Follow-up "Needed"/"Not needed" etc.) — without
+   this, a tap meant for those can land on "Confirm and save" instead. */
+.aa-confirm { padding-bottom: 170px; }
+
 /* Confirm: sticky action bar so "save" is always one thumb away. */
 .aa-actions {
   position: sticky; bottom: 0; z-index: 5;

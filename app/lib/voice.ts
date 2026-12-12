@@ -18,6 +18,17 @@ export function speechSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
+// Some TTS voices (notably Chrome's hi-IN voice) don't treat ":", "—" or a
+// mid-sentence "?" as a pause — they read the character name aloud instead
+// ("colon", "question mark"). Swap them for punctuation every voice we've
+// tested handles as a pause, without changing how the sentence reads.
+function ttsSafe(text: string): string {
+  return text
+    .replace(/:/g, ",")
+    .replace(/—/g, ",")
+    .replace(/\?(?!\s*$)/g, ".");
+}
+
 function pickHindiVoice(): SpeechSynthesisVoice | null {
   if (!speechSupported()) return null;
   const voices = window.speechSynthesis.getVoices();
@@ -31,7 +42,7 @@ function pickHindiVoice(): SpeechSynthesisVoice | null {
 export function speak(text: string): void {
   if (!speechSupported() || !text) return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(ttsSafe(text));
   const voice = pickHindiVoice();
   if (voice) u.voice = voice;
   u.lang = "hi-IN";
