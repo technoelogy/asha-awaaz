@@ -175,6 +175,9 @@ export function useVoiceCapture(
     interimTextRef.current = "";
     chunksRef.current = [];
     stoppingRef.current = false;
+    // TEMP debug: confirms which engine actually recorded, so "no playback
+    // button" can be checked against real data instead of guessed at.
+    console.log("[ASHA capture] starting recording with engine:", source);
 
     try {
       if (source === "browser") {
@@ -288,6 +291,9 @@ export function useVoiceCapture(
         // Keep the real clip playable regardless of what the transcription
         // call does next — she may want to hear it even if transcribing
         // fails, and a corrected transcript shouldn't lose her own words.
+        // TEMP debug: confirms the clip was actually captured before we
+        // chase the Confirm screen for not showing a playback button.
+        console.log("[ASHA capture] recorded clip size (bytes):", blob.size);
         if (blob.size > 0) setAudio(URL.createObjectURL(blob));
         const res = await fetch("/api/transcribe", {
           method: "POST",
