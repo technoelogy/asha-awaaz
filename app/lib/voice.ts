@@ -61,6 +61,11 @@ export function speak(text: string): void {
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(ttsSafe(text));
   const voice = pickHindiVoice();
+  // TEMP debug: confirms at the moment of speaking which voice actually
+  // fired, so a reported "still male" can be checked against real data
+  // instead of guessed at. Remove once the voice choice is confirmed fixed.
+  // eslint-disable-next-line no-console
+  console.log("[ASHA voice] speaking with:", voice?.name, voice?.lang);
   if (voice) u.voice = voice;
   u.lang = "hi-IN";
   u.rate = 0.95;
