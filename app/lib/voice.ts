@@ -271,14 +271,18 @@ export const DANGER_LABEL_HI: Record<string, string> = {
 // Full spoken read-back of the whole note, in Hindi. Present danger signs are
 // spoken last, flagged as khatra (danger), so she confirms them by ear.
 export function readBackSentence(note: VisitNote): string {
+  // "Label है Value" (label IS value) reads as a real sentence, not a bare
+  // label-then-number pair — two numbers in a row ("age... 25... week...
+  // 24...") is genuinely hard to tell apart by ear with only a pause between
+  // them, so every field gets a verb linking its label to its value.
   const parts = fieldsForCohort(note.cohort).map(
-    (f) => `${FIELD_LABEL_HI[f]}: ${fieldValueHi(note, f)}`,
+    (f) => `${FIELD_LABEL_HI[f]} है ${fieldValueHi(note, f)}`,
   );
   const present = dangerSignNames(note.cohort)
     .filter((s) => dangerSignStatus(note, s) === "present")
     .map((s) => DANGER_LABEL_HI[s] ?? s);
   if (present.length) {
-    parts.push(`खतरे के संकेत: ${present.join(", ")}`);
+    parts.push(`खतरे के संकेत हैं: ${present.join(", ")}`);
   }
   return parts.join("। ") + "।";
 }
