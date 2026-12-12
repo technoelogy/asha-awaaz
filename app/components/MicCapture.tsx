@@ -62,6 +62,11 @@ const GUIDE: Record<Cohort, string[]> = {
   ],
 };
 
+const TRANSCRIPT_PLACEHOLDER: Record<Cohort, string> = {
+  pregnant: "Example: Sunita Devi, 24 saal, 28 hafte, BP normal, iron goli le rahi hai…",
+  adolescent: "Example: Anjali, 15 saal, school jaati hai, periods shuru ho gaye hain, pad use karti hai, blue iron goli le rahi hai…",
+};
+
 export default function MicCapture({
   cohort,
   demoFirst = false,
@@ -261,7 +266,7 @@ export default function MicCapture({
         className="aa-transcript"
         value={transcript}
         onChange={(e) => handleEdit(e.target.value)}
-        placeholder="Example: Sunita Devi, 24 saal, 28 hafte, BP normal, iron goli le rahi hai…"
+        placeholder={TRANSCRIPT_PLACEHOLDER[cohort]}
         dir="auto"
       />
 
