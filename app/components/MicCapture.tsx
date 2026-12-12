@@ -13,7 +13,7 @@ import { checkTranscript } from "../lib/inputCheck";
 import { useEffect, useRef, useState } from "react";
 import { VisitLanguage, Cohort } from "../lib/schema";
 import { MOCK_SAMPLES } from "../lib/mockData";
-import { useVoiceCapture, hasBrowserSpeech } from "../lib/useVoiceCapture";
+import { useVoiceCapture } from "../lib/useVoiceCapture";
 
 interface Props {
   cohort: Cohort;
@@ -96,8 +96,10 @@ export default function MicCapture({
         if (!active) return;
         const ready = !!d.speech?.sarvam;
         setSarvamReady(ready);
-        // No in-browser speech (e.g. many non-Chrome phone browsers): use Sarvam.
-        if (ready && !hasBrowserSpeech()) voice.setSource("sarvam");
+        // Default to Sarvam whenever it's configured — more reliable than
+        // Chrome's built-in recognizer. Chrome stays one tap away as a
+        // manual backup via the Voice engine toggle below.
+        if (ready) voice.setSource("sarvam");
       })
       .catch(() => {});
     return () => {
