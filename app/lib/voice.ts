@@ -29,12 +29,25 @@ function ttsSafe(text: string): string {
     .replace(/\?(?!\s*$)/g, ".");
 }
 
+// The Web Speech API exposes no gender field on a voice — only a name, which
+// varies by OS/browser. We match known male voice names across Chrome/Edge/
+// Windows/Android Hindi packs and exclude them, so the read-back never picks
+// a male voice. Known female names are preferred when present, but any
+// non-male-named Hindi voice is accepted over falling back to "no match."
+const MALE_VOICE_NAME = /madhur|hemant|ravi|rishi|prabhat|male/i;
+const FEMALE_VOICE_NAME = /swara|heera|lekha|kalpana|female/i;
+
 function pickHindiVoice(): SpeechSynthesisVoice | null {
   if (!speechSupported()) return null;
   const voices = window.speechSynthesis.getVoices();
+  const hindi = voices.filter(
+    (v) => v.lang === "hi-IN" || v.lang?.startsWith("hi"),
+  );
+  const notMale = hindi.filter((v) => !MALE_VOICE_NAME.test(v.name));
   return (
-    voices.find((v) => v.lang === "hi-IN") ||
-    voices.find((v) => v.lang?.startsWith("hi")) ||
+    notMale.find((v) => FEMALE_VOICE_NAME.test(v.name)) ||
+    notMale[0] ||
+    hindi[0] ||
     null
   );
 }
