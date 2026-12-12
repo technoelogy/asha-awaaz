@@ -41,9 +41,33 @@ function ttsSafe(text: string): string {
 const MALE_VOICE_NAME = /madhur|hemant|ravi|rishi|prabhat|male/i;
 const FEMALE_VOICE_NAME = /swara|heera|lekha|kalpana|female/i;
 
+// Chrome loads its voice list asynchronously in the background — right after
+// a page load (or hard refresh), getVoices() can return an EMPTY array for a
+// short window before the real list is ready. Every earlier fix here patched
+// the name-matching logic, but if the list is empty there's nothing to match,
+// and Chrome silently falls back to its system default voice (English, often
+// male) — which is exactly the "still male" bug reported after a refresh.
+// This caches the list once it loads and refreshes it on the browser's own
+// "voiceschanged" event, so a call made before that event still gets voices
+// as soon as they're ready instead of guessing with nothing.
+let cachedVoices: SpeechSynthesisVoice[] = [];
+let voicesListenerAttached = false;
+
+function ensureVoicesLoading(): void {
+  if (!speechSupported()) return;
+  cachedVoices = window.speechSynthesis.getVoices();
+  if (!voicesListenerAttached) {
+    voicesListenerAttached = true;
+    window.speechSynthesis.onvoiceschanged = () => {
+      cachedVoices = window.speechSynthesis.getVoices();
+    };
+  }
+}
+if (typeof window !== "undefined") ensureVoicesLoading();
+
 function pickHindiVoice(): SpeechSynthesisVoice | null {
   if (!speechSupported()) return null;
-  const voices = window.speechSynthesis.getVoices();
+  const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
   const hindi = voices.filter(
     (v) => v.lang === "hi-IN" || v.lang?.startsWith("hi"),
   );
@@ -56,20 +80,46 @@ function pickHindiVoice(): SpeechSynthesisVoice | null {
   );
 }
 
-export function speak(text: string): void {
-  if (!speechSupported() || !text) return;
+function fireSpeak(text: string): void {
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(ttsSafe(text));
   const voice = pickHindiVoice();
   // TEMP debug: confirms at the moment of speaking which voice actually
-  // fired, so a reported "still male" can be checked against real data
-  // instead of guessed at. Remove once the voice choice is confirmed fixed.
-  // eslint-disable-next-line no-console
-  console.log("[ASHA voice] speaking with:", voice?.name, voice?.lang);
+  // fired, and how many Hindi voices were known about at that moment, so
+  // a reported "still male" can be checked against real data. Remove once
+  // the voice choice is confirmed fixed across a hard refresh.
+  console.log(
+    "[ASHA voice] speaking with:",
+    voice?.name,
+    voice?.lang,
+    "| voices known:",
+    cachedVoices.length,
+  );
   if (voice) u.voice = voice;
   u.lang = "hi-IN";
   u.rate = 0.95;
   window.speechSynthesis.speak(u);
+}
+
+export function speak(text: string): void {
+  if (!speechSupported() || !text) return;
+  ensureVoicesLoading();
+  if (cachedVoices.length > 0) {
+    fireSpeak(text);
+    return;
+  }
+  // Voices not loaded yet — wait for them (or give up after 600ms, so a
+  // browser that never fires voiceschanged doesn't go silent) instead of
+  // speaking immediately with nothing to pick from.
+  let fired = false;
+  const onReady = () => {
+    if (fired) return;
+    fired = true;
+    cachedVoices = window.speechSynthesis.getVoices();
+    fireSpeak(text);
+  };
+  window.speechSynthesis.addEventListener("voiceschanged", onReady, { once: true });
+  setTimeout(onReady, 600);
 }
 
 export function stopSpeaking(): void {

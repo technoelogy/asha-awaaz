@@ -27,7 +27,6 @@ import {
 } from "../lib/schema";
 import {
   speak,
-  readBackSentence,
   askFieldSentence,
   speechSupported,
   fieldValueEn,
@@ -205,28 +204,31 @@ export default function VisitNoteConfirm({
         <div className="aa-row" style={{ gap: 8 }}>
           {audioUrl && (
             <>
-              <audio ref={audioRef} src={audioUrl} preload="none" />
+              <audio
+                ref={audioRef}
+                src={audioUrl}
+                preload="none"
+                onError={() =>
+                  console.error(
+                    "[ASHA playback] audio element error:",
+                    audioRef.current?.error,
+                  )
+                }
+              />
               <button
                 type="button"
                 className="aa-btn aa-btn-sm"
                 data-variant="ghost"
-                onClick={() => audioRef.current?.play()}
+                onClick={() =>
+                  audioRef.current
+                    ?.play()
+                    .catch((err) => console.error("[ASHA playback] play() failed:", err))
+                }
                 aria-label="Play back what she actually said, in her own voice"
               >
                 ▶ Play my voice
               </button>
             </>
-          )}
-          {speechSupported() && (
-            <button
-              type="button"
-              className="aa-btn aa-btn-sm"
-              data-variant="ghost"
-              onClick={() => speak(readBackSentence(note))}
-              aria-label="Read the note aloud in Hindi"
-            >
-              🔊 Listen
-            </button>
           )}
         </div>
       </div>
