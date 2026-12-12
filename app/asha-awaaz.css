@@ -337,6 +337,7 @@
 }
 .aa-soon-link { text-decoration: none; border: 1px dashed #c9cfc4; }
 .aa-soon-link:hover { color: var(--aa-brand); border-color: var(--aa-brand); }
+.aa-soon-sub { opacity: 0.7; }
 
 /* Capture: samples tighten to two lines; first when no AI key. */
 .aa-samples[data-first="true"] {

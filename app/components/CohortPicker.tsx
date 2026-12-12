@@ -62,7 +62,7 @@ export default function CohortPicker({ onPick }: Props) {
         <span className="aa-soon-label">Coming soon · जल्द</span>
         {OPTIONS.filter((o) => o.cohort === null).map((o) => (
           <Link key={o.title} href={`/next/${o.slug}`} className="aa-soon-chip aa-soon-link">
-            {o.emoji} {o.title} ›
+            {o.emoji} {o.title} <span className="aa-soon-sub">· {o.sub}</span> ›
           </Link>
         ))}
       </div>
