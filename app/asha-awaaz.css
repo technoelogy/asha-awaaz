@@ -380,16 +380,15 @@
 .aa-danger-row { padding: 6px 0; }
 .aa-danger-name { font-size: 0.86rem; }
 
-/* Room for the sticky action bar below, so it never overlaps the last
-   unclear-field buttons (Follow-up "Needed"/"Not needed" etc.) — without
-   this, a tap meant for those can land on "Confirm and save" instead. */
-.aa-confirm { padding-bottom: 170px; }
-
-/* Confirm: sticky action bar so "save" is always one thumb away. */
+/* Confirm/save sits in normal flow, not pinned to the viewport. A sticky
+   bar here used to overlap the last unclear-field buttons (e.g. Follow-up
+   "Needed"/"Not needed") on any screen short enough for it to stick from
+   the very first render — a tap meant for those could land on "Confirm
+   and save" instead. Reaching it now always takes a deliberate scroll past
+   the real content, so that misfire can't happen. */
 .aa-actions {
-  position: sticky; bottom: 0; z-index: 5;
-  margin: 8px -16px -16px; padding: 10px 16px 14px;
-  background: linear-gradient(to top, var(--aa-surface) 80%, rgba(255,255,255,0));
+  margin: 20px -16px -16px; padding: 14px 16px;
+  background: var(--aa-surface);
   border-radius: 0 0 16px 16px;
 }
 .aa-actions .aa-btn { margin-top: 6px; }
