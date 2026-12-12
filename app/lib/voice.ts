@@ -18,15 +18,19 @@ export function speechSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-// Some TTS voices (notably Chrome's hi-IN voice) don't treat ":", "—" or a
-// mid-sentence "?" as a pause — they read the character name aloud instead
-// ("colon", "question mark"). Swap them for punctuation every voice we've
-// tested handles as a pause, without changing how the sentence reads.
+// Some TTS voices don't treat ":", "—", "," or a mid-sentence "?" as a pause
+// — they read the character name aloud instead ("colon", "comma", "question
+// mark"). The one mark that's read as a pause across every voice we've hit so
+// far is "।", the Devanagari full stop already used between fields below —
+// so every other separator collapses to that, instead of to Western
+// punctuation a given voice might spell out by name.
 function ttsSafe(text: string): string {
   return text
-    .replace(/:/g, ",")
-    .replace(/—/g, ",")
-    .replace(/\?(?!\s*$)/g, ".");
+    .replace(/:/g, "।")
+    .replace(/—/g, "।")
+    .replace(/,/g, "।")
+    .replace(/\?(?!\s*$)/g, "।")
+    .replace(/।+/g, "।");
 }
 
 // The Web Speech API exposes no gender field on a voice — only a name, which
