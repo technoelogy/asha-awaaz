@@ -102,6 +102,8 @@ function fireSpeak(text: string, cb?: SpeakCallbacks): void {
         "[ASHA voice] speaking with:",
         voice?.name,
         voice?.lang,
+        "| local:",
+        voice?.localService,
         "| voices known:",
         cachedVoices.length,
       );
