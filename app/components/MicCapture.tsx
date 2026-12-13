@@ -240,14 +240,16 @@ export default function MicCapture({
         </span>
       </button>
 
-      {/* Sarvam is the only working engine for tomorrow — shown active, not
-          a real toggle. Chrome is replaced by a disabled "Wispr Flow" chip:
-          honest acknowledgment of the hackathon's own sponsor tech, visibly
-          inert so nobody can tap it expecting it to work (Wispr API access
-          was confirmed not provided — see finale tracker §8). Chrome itself
-          stays in code as a silent fallback only, never shown as a choice. */}
+      {/* Sarvam is the only working tap engine — shown active, not a real
+          toggle. Wispr Flow is real on this screen too, just not reached
+          through this row: it runs via the OS-level Fn key (see the mic
+          card above), not through an in-app API call, so this chip stays
+          disabled and its label points up at the card instead of implying
+          Wispr Flow doesn't work here (Wispr API access was confirmed not
+          provided — see finale tracker §8). Chrome itself stays in code as
+          a silent fallback only, never shown as a choice. */}
       <div className="aa-row aa-engine">
-        <span className="aa-field-label" style={{ margin: 0 }}>Voice engine</span>
+        <span className="aa-field-label" style={{ margin: 0 }}>Fallback (tap)</span>
         <div className="aa-seg" role="group" aria-label="speech engine">
           <button type="button" aria-pressed="true" tabIndex={-1} style={{ cursor: "default" }}>
             Sarvam
@@ -255,9 +257,9 @@ export default function MicCapture({
           <button
             type="button"
             disabled
-            title="Wispr Flow API access wasn't provided for this hackathon"
+            title="Wispr Flow runs via the Fn key above, not through this toggle"
           >
-            Wispr Flow
+            Wispr Flow (above)
           </button>
         </div>
       </div>
