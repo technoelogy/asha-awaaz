@@ -173,7 +173,7 @@ export default function MicCapture({
     ? `Listening… ${fmt(voice.elapsedMs)}${capped ? " / 0:29" : ""} · tap to stop`
     : transcribing
       ? "Understanding…"
-      : "Hit FN to speak into Wispr Flow";
+      : "Hit Fn to speak into Wispr Flow";
 
   const samplesBlock = (
     <div className="aa-samples" data-first={demoFirst}>
@@ -229,8 +229,8 @@ export default function MicCapture({
             "…"
           ) : (
             <svg width="34" height="34" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#6C4CF1" />
-              <path d="M5 7L9 17L12 10L15 17L19 7" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <rect width="24" height="24" rx="6" fill="#DCD3FB" />
+              <path d="M5 7L9 17L12 10L15 17L19 7" stroke="#4B3AA6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
             </svg>
           )}
         </span>
