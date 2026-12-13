@@ -121,6 +121,13 @@ export default function MicCapture({
   const [dragX, setDragX] = useState(0);
   const draggingRef = useRef(false);
   const startXRef = useRef(0);
+  // Mentor feedback (finale, in person): don't make the user tap the Wispr
+  // Flow card before pressing Fn — auto-focus the transcript box as soon as
+  // that card is showing (including on first load, since it's the default),
+  // so Fn works the instant someone lands on the page.
+  useEffect(() => {
+    if (activeCard === "wispr") taRef.current?.focus();
+  }, [activeCard]);
   // Sarvam takes ≤30 s per request; the hook auto-stops and hands back the text.
   const voice = useVoiceCapture(language, (text) => {
     if (text) {
