@@ -520,7 +520,7 @@
 .aa-btn:not([data-variant]):not(.aa-btn-sm) { background: var(--aa-cta); box-shadow: 0 6px 18px -8px rgba(202,35,37,.6); }
 .aa-mic-ring { background: #6C4CF1; box-shadow: 0 6px 18px -8px rgba(108,76,241,.6); }
 .aa-mic { border-color: #c9bdf7; background: #f8f6fe; }
-.aa-mic:hover { border-color: #6C4CF1; }
+.aa-mic:hover { border-color: #c9bdf7; }
 .aa-mic[data-recording="true"] { border-color: #6C4CF1; background: #f1edfd; }
 .aa-mic[data-recording="true"] .aa-mic-ring { animation-name: aa-pulse-purple; }
 @keyframes aa-pulse-purple {
