@@ -240,26 +240,36 @@ export default function MicCapture({
         </span>
       </button>
 
-      {/* Sarvam is the only working tap engine — shown active, not a real
-          toggle. Wispr Flow is real on this screen too, just not reached
-          through this row: it runs via the OS-level Fn key (see the mic
-          card above), not through an in-app API call, so this chip stays
-          disabled and its label points up at the card instead of implying
-          Wispr Flow doesn't work here (Wispr API access was confirmed not
-          provided — see finale tracker §8). Chrome itself stays in code as
-          a silent fallback only, never shown as a choice. */}
+      {/* Neither pill is a real toggle — both are informational, not wired
+          to anything. Wispr Flow is marked primary (via the Fn key on the
+          mic card above); Sarvam is marked fallback (what actually runs
+          when you tap the mic instead). Sarvam is NOT shown disabled —
+          it's the one proven, working path, so graying it out as if
+          broken would misstate what the app does (Wispr API access was
+          confirmed not provided for this hackathon — see finale tracker
+          §8; Wispr Flow here means the desktop dictation app via Fn, not
+          an API integration). Chrome itself stays in code as a silent
+          fallback only, never shown as a choice. */}
       <div className="aa-row aa-engine">
         <span className="aa-field-label" style={{ margin: 0 }}>Engine</span>
         <div className="aa-seg" role="group" aria-label="speech engine">
-          <button type="button" aria-pressed="true" tabIndex={-1} style={{ cursor: "default" }}>
-            Sarvam
+          <button
+            type="button"
+            aria-pressed="true"
+            tabIndex={-1}
+            style={{ cursor: "default" }}
+            title="Primary — hold Fn above to dictate through Wispr Flow"
+          >
+            Wispr Flow
           </button>
           <button
             type="button"
-            disabled
-            title="Wispr Flow runs via the Fn key above, not through this toggle"
+            aria-pressed="false"
+            tabIndex={-1}
+            style={{ cursor: "default" }}
+            title="Fallback — runs automatically when you tap the mic instead of Fn"
           >
-            Wispr Flow
+            Sarvam
           </button>
         </div>
       </div>
