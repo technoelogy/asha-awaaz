@@ -120,6 +120,12 @@
 }
 .aa-mic-label { font-weight: 620; font-size: 1rem; }
 .aa-mic-hint { color: var(--aa-muted); font-size: 0.82rem; text-align: center; }
+.aa-mic-wispr {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.74rem; color: var(--aa-muted);
+  margin-top: 2px;
+}
+.aa-mic-wispr svg { flex: none; }
 
 /* --- transcript ----------------------------------------------------- */
 .aa-field-label { font-size: 0.8rem; font-weight: 600; color: var(--aa-muted); margin: 16px 0 6px; }

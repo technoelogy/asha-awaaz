@@ -229,6 +229,13 @@ export default function MicCapture({
         <span className="aa-mic-hint">
           {SOURCE_HINT[voice.source] ?? SOURCE_HINT.wispr}
         </span>
+        <span className="aa-mic-wispr" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect width="24" height="24" rx="6" fill="#6C4CF1" />
+            <path d="M5 7L9 17L12 10L15 17L19 7" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </svg>
+          or press Fn to dictate with Wispr Flow
+        </span>
       </button>
 
       {/* Sarvam is the only working engine for tomorrow — shown active, not
