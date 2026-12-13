@@ -173,7 +173,7 @@ export default function MicCapture({
     ? `Listening… ${fmt(voice.elapsedMs)}${capped ? " / 0:29" : ""} · tap to stop`
     : transcribing
       ? "Understanding…"
-      : "Tap to speak";
+      : "Hit fn to speak into Wispr Flow";
 
   const samplesBlock = (
     <div className="aa-samples" data-first={demoFirst}>
@@ -223,18 +223,20 @@ export default function MicCapture({
         disabled={transcribing}
       >
         <span className="aa-mic-ring" aria-hidden="true">
-          {recording ? "■" : transcribing ? "…" : "🎙"}
+          {recording ? (
+            "■"
+          ) : transcribing ? (
+            "…"
+          ) : (
+            <svg width="34" height="34" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="24" rx="6" fill="#6C4CF1" />
+              <path d="M5 7L9 17L12 10L15 17L19 7" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </svg>
+          )}
         </span>
         <span className="aa-mic-label">{micLabel}</span>
         <span className="aa-mic-hint">
           {SOURCE_HINT[voice.source] ?? SOURCE_HINT.wispr}
-        </span>
-        <span className="aa-mic-wispr" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <rect width="24" height="24" rx="6" fill="#6C4CF1" />
-            <path d="M5 7L9 17L12 10L15 17L19 7" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          </svg>
-          or press Fn to dictate with Wispr Flow
         </span>
       </button>
 
