@@ -173,7 +173,7 @@ export default function MicCapture({
     ? `Listening… ${fmt(voice.elapsedMs)}${capped ? " / 0:29" : ""} · tap to stop`
     : transcribing
       ? "Understanding…"
-      : "Hit fn to speak into Wispr Flow";
+      : "Hit FN to speak into Wispr Flow";
 
   const samplesBlock = (
     <div className="aa-samples" data-first={demoFirst}>
