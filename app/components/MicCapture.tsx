@@ -271,7 +271,11 @@ export default function MicCapture({
           }}
         >
           <div className="aa-slide">
-            <div className="aa-mic aa-mic-static">
+            <button
+              type="button"
+              className="aa-mic aa-mic-static"
+              onClick={() => taRef.current?.focus()}
+            >
               <span className="aa-mic-ring" aria-hidden="true">
                 <svg width="34" height="34" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <rect width="24" height="24" rx="6" fill="#DCD3FB" />
@@ -279,8 +283,8 @@ export default function MicCapture({
                 </svg>
               </span>
               <span className="aa-mic-label">Hit Fn to speak into Wispr Flow</span>
-              <span className="aa-mic-hint">Dictates straight into the box below</span>
-            </div>
+              <span className="aa-mic-hint">Tap here, then press Fn</span>
+            </button>
           </div>
           <div className="aa-slide">
             <button

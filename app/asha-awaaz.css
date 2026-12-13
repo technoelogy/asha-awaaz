@@ -125,7 +125,6 @@
 .aa-slider { overflow: hidden; touch-action: pan-y; border-radius: 18px; }
 .aa-slider-track { display: flex; width: 200%; }
 .aa-slide { width: 50%; flex: none; box-sizing: border-box; padding: 0 2px; }
-.aa-mic-static { cursor: default; }
 .aa-slide-dots { display: flex; justify-content: center; gap: 8px; margin: 10px 0 2px; }
 .aa-dot {
   width: 8px; height: 8px; border-radius: 50%;
