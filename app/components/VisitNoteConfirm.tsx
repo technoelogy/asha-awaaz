@@ -25,14 +25,7 @@ import {
   GESTATIONAL_WEEK_MAX,
   REMARKS_MAX,
 } from "../lib/schema";
-import {
-  speak,
-  askFieldSentence,
-  speechSupported,
-  fieldValueEn,
-  FIELD_LABEL_EN,
-  DANGER_LABEL_EN,
-} from "../lib/voice";
+import { fieldValueEn, FIELD_LABEL_EN, DANGER_LABEL_EN } from "../lib/voice";
 
 interface Props {
   note: VisitNote;
@@ -383,7 +376,6 @@ function FieldFixer({
   apply: (f: FieldName, value: string | null) => void;
 }) {
   const [text, setText] = useState("");
-  const [speaking, setSpeaking] = useState(false);
   const options = FIELD_OPTIONS[field];
   const isText =
     field === "name" || field === "age" || field === "gestational_week";
@@ -398,31 +390,6 @@ function FieldFixer({
             onClick={() => apply(field, null)}
           >
             ✓ Correct
-          </button>
-        )}
-        {speechSupported() && (
-          <button
-            type="button"
-            className="aa-btn aa-btn-sm"
-            data-variant="ghost"
-            onClick={() =>
-              speak(askFieldSentence(field), {
-                onStart: () => setSpeaking(true),
-                onEnd: () => setSpeaking(false),
-              })
-            }
-            aria-label="Hear the question"
-          >
-            {speaking ? (
-              <span className="aa-wave" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-            ) : (
-              "🔊"
-            )}{" "}
-            Ask
           </button>
         )}
       </div>
