@@ -78,6 +78,20 @@ export default function MicCapture({
   const [sampleId, setSampleId] = useState<string | undefined>(undefined);
   const [inputError, setInputError] = useState<string | null>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  // Wispr Flow (and other OS-level dictation tools) can insert text by
+  // setting the textarea's value directly and firing a native DOM 'input'
+  // event — that doesn't always reach React's synthetic onChange the way a
+  // real keystroke does. Without this, React's controlled value can silently
+  // overwrite the injected text on the next render, making it look like
+  // nothing was typed even though Flow genuinely dictated it. Listening
+  // natively, straight on the DOM node, catches it either way.
+  useEffect(() => {
+    const el = taRef.current;
+    if (!el) return;
+    const onNativeInput = () => handleEdit(el.value);
+    el.addEventListener("input", onNativeInput);
+    return () => el.removeEventListener("input", onNativeInput);
+  }, []);
   // Swipeable Wispr Flow / Sarvam cards, replacing the old engine toggle.
   // Wispr Flow is the default card (nothing to click — Fn is an OS-level
   // key, so this card is informational only). Sarvam is the real, working
