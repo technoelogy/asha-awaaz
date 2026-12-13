@@ -249,7 +249,7 @@ export default function MicCapture({
           provided — see finale tracker §8). Chrome itself stays in code as
           a silent fallback only, never shown as a choice. */}
       <div className="aa-row aa-engine">
-        <span className="aa-field-label" style={{ margin: 0 }}>Fallback (tap)</span>
+        <span className="aa-field-label" style={{ margin: 0 }}>Engine</span>
         <div className="aa-seg" role="group" aria-label="speech engine">
           <button type="button" aria-pressed="true" tabIndex={-1} style={{ cursor: "default" }}>
             Sarvam
@@ -259,7 +259,7 @@ export default function MicCapture({
             disabled
             title="Wispr Flow runs via the Fn key above, not through this toggle"
           >
-            Wispr Flow (above)
+            Wispr Flow
           </button>
         </div>
       </div>
