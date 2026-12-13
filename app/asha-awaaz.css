@@ -120,6 +120,19 @@
 }
 .aa-mic-label { font-weight: 620; font-size: 1rem; }
 .aa-mic-hint { color: var(--aa-muted); font-size: 0.82rem; text-align: center; }
+
+/* --- Wispr Flow / Sarvam swipe slider --------------------------------- */
+.aa-slider { overflow: hidden; touch-action: pan-y; border-radius: 18px; }
+.aa-slider-track { display: flex; width: 200%; }
+.aa-slide { width: 50%; flex: none; box-sizing: border-box; padding: 0 2px; }
+.aa-mic-static { cursor: default; }
+.aa-slide-dots { display: flex; justify-content: center; gap: 8px; margin: 10px 0 2px; }
+.aa-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  border: none; padding: 0; background: var(--aa-line);
+  cursor: pointer;
+}
+.aa-dot[data-active="true"] { background: #6C4CF1; }
 .aa-mic-wispr {
   display: flex; align-items: center; gap: 6px;
   font-size: 0.74rem; color: var(--aa-muted);

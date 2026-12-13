@@ -10,7 +10,7 @@
 "use client";
 
 import { checkTranscript } from "../lib/inputCheck";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { VisitLanguage, Cohort } from "../lib/schema";
 import { MOCK_SAMPLES } from "../lib/mockData";
 import { useVoiceCapture } from "../lib/useVoiceCapture";
@@ -78,6 +78,17 @@ export default function MicCapture({
   const [sampleId, setSampleId] = useState<string | undefined>(undefined);
   const [inputError, setInputError] = useState<string | null>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  // Swipeable Wispr Flow / Sarvam cards, replacing the old engine toggle.
+  // Wispr Flow is the default card (nothing to click — Fn is an OS-level
+  // key, so this card is informational only). Sarvam is the real, working
+  // tap-to-record button, reached by swiping or tapping its dot. If a
+  // recording actually starts (only possible from the Sarvam card), snap
+  // the slider there too, so the UI can never show "Listening…" while the
+  // Wispr Flow card is on screen.
+  const [activeCard, setActiveCard] = useState<"wispr" | "sarvam">("wispr");
+  const [dragX, setDragX] = useState(0);
+  const draggingRef = useRef(false);
+  const startXRef = useRef(0);
   // Sarvam takes ≤30 s per request; the hook auto-stops and hands back the text.
   const voice = useVoiceCapture(language, (text) => {
     if (text) {
@@ -173,7 +184,34 @@ export default function MicCapture({
     ? `Listening… ${fmt(voice.elapsedMs)}${capped ? " / 0:29" : ""} · tap to stop`
     : transcribing
       ? "Understanding…"
-      : "Hit Fn to speak into Wispr Flow";
+      : "Tap to speak";
+
+  // Recording only ever starts from the Sarvam card — if it's live, force
+  // the slider there so "Listening…" can never be hidden behind the Wispr
+  // Flow card.
+  useEffect(() => {
+    if (recording || transcribing) setActiveCard("sarvam");
+  }, [recording, transcribing]);
+
+  function onSliderPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
+    draggingRef.current = true;
+    startXRef.current = e.clientX;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function onSliderPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
+    if (!draggingRef.current) return;
+    setDragX(e.clientX - startXRef.current);
+  }
+  function onSliderPointerUp() {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    const THRESHOLD = 50;
+    if (dragX <= -THRESHOLD && activeCard === "wispr") setActiveCard("sarvam");
+    else if (dragX >= THRESHOLD && activeCard === "sarvam") setActiveCard("wispr");
+    setDragX(0);
+  }
+
+  const sliderBase = activeCard === "wispr" ? 0 : -50;
 
   const samplesBlock = (
     <div className="aa-samples" data-first={demoFirst}>
@@ -214,64 +252,71 @@ export default function MicCapture({
 
       {demoFirst && samplesBlock}
 
-      <button
-        type="button"
-        className="aa-mic"
-        data-recording={recording}
-        onClick={handleMicTap}
-        aria-pressed={recording}
-        disabled={transcribing}
+      {/* Swipeable: Wispr Flow (default, informational — Fn is an OS-level
+          key, nothing here to click) and Sarvam (the real tap-to-record
+          button). Dots below are the tap-to-jump fallback if a swipe
+          doesn't register. */}
+      <div
+        className="aa-slider"
+        onPointerDown={onSliderPointerDown}
+        onPointerMove={onSliderPointerMove}
+        onPointerUp={onSliderPointerUp}
+        onPointerCancel={onSliderPointerUp}
       >
-        <span className="aa-mic-ring" aria-hidden="true">
-          {recording ? (
-            "■"
-          ) : transcribing ? (
-            "…"
-          ) : (
-            <svg width="34" height="34" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="6" fill="#DCD3FB" />
-              <path d="M5 7L9 17L12 10L15 17L19 7" stroke="#4B3AA6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-            </svg>
-          )}
-        </span>
-        <span className="aa-mic-label">{micLabel}</span>
-        <span className="aa-mic-hint">
-          {SOURCE_HINT[voice.source] ?? SOURCE_HINT.wispr}
-        </span>
-      </button>
-
-      {/* Neither pill is a real toggle — both are informational, not wired
-          to anything. Wispr Flow is marked primary (via the Fn key on the
-          mic card above); Sarvam is marked fallback (what actually runs
-          when you tap the mic instead). Sarvam is NOT shown disabled —
-          it's the one proven, working path, so graying it out as if
-          broken would misstate what the app does (Wispr API access was
-          confirmed not provided for this hackathon — see finale tracker
-          §8; Wispr Flow here means the desktop dictation app via Fn, not
-          an API integration). Chrome itself stays in code as a silent
-          fallback only, never shown as a choice. */}
-      <div className="aa-row aa-engine">
-        <span className="aa-field-label" style={{ margin: 0 }}>Engine</span>
-        <div className="aa-seg" role="group" aria-label="speech engine">
-          <button
-            type="button"
-            aria-pressed="true"
-            tabIndex={-1}
-            style={{ cursor: "default" }}
-            title="Primary — hold Fn above to dictate through Wispr Flow"
-          >
-            Wispr Flow
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            tabIndex={-1}
-            style={{ cursor: "default" }}
-            title="Fallback — runs automatically when you tap the mic instead of Fn"
-          >
-            Sarvam
-          </button>
+        <div
+          className="aa-slider-track"
+          style={{
+            transform: `translateX(calc(${sliderBase}% + ${dragX}px))`,
+            transition: draggingRef.current ? "none" : "transform 0.25s ease",
+          }}
+        >
+          <div className="aa-slide">
+            <div className="aa-mic aa-mic-static">
+              <span className="aa-mic-ring" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="24" height="24" rx="6" fill="#DCD3FB" />
+                  <path d="M5 7L9 17L12 10L15 17L19 7" stroke="#4B3AA6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                </svg>
+              </span>
+              <span className="aa-mic-label">Hit Fn to speak into Wispr Flow</span>
+              <span className="aa-mic-hint">Dictates straight into the box below</span>
+            </div>
+          </div>
+          <div className="aa-slide">
+            <button
+              type="button"
+              className="aa-mic"
+              data-recording={recording}
+              onClick={handleMicTap}
+              aria-pressed={recording}
+              disabled={transcribing}
+            >
+              <span className="aa-mic-ring" aria-hidden="true">
+                {recording ? "■" : transcribing ? "…" : "🎙"}
+              </span>
+              <span className="aa-mic-label">{micLabel}</span>
+              <span className="aa-mic-hint">
+                {SOURCE_HINT[voice.source] ?? SOURCE_HINT.wispr}
+              </span>
+            </button>
+          </div>
         </div>
+      </div>
+      <div className="aa-slide-dots" role="tablist" aria-label="voice input method">
+        <button
+          type="button"
+          className="aa-dot"
+          data-active={activeCard === "wispr"}
+          aria-label="Wispr Flow, via Fn"
+          onClick={() => setActiveCard("wispr")}
+        />
+        <button
+          type="button"
+          className="aa-dot"
+          data-active={activeCard === "sarvam"}
+          aria-label="Sarvam, tap to speak"
+          onClick={() => setActiveCard("sarvam")}
+        />
       </div>
 
       {voice.error && <p className="aa-error">{voice.error}</p>}
